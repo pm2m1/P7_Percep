@@ -5,8 +5,8 @@ the first time.
 
 ## One-time setup (about 5–10 min)
 ```bash
-git clone https://github.com/pm2m1/P7_Perceptron.git
-cd P7_Perceptron
+git clone https://github.com/pm2m1/P7_Percep.git
+cd P7_Percep
 bash setup.sh
 ```
 `setup.sh` does everything:
@@ -37,7 +37,7 @@ machine, and its results are reported with the machine named in its plan.
 
 ## Every new terminal
 ```bash
-cd P7_Perceptron
+cd P7_Percep        # the folder you cloned into
 source env.sh
 ```
 
