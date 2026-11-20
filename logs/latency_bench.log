@@ -1,0 +1,67 @@
+                       mean_ms  p95_ms  peak_mb
+pipeline                                       
+H10_S5                   216.0   279.4      6.4
+S3_random                307.1   354.1      8.1
+travel_rule              358.0   394.9     10.6
+H15_S5                   366.4   418.8     10.0
+H10_dualterm(ref30/5)    388.8   458.1      6.5
+S3_critical(25)          442.3   515.0      8.1
+S5_lhs                   529.7   601.9     13.4
+S5_kmeans(25)            534.5   586.9     13.4
+cusum_smpc_H20_S5        537.5   620.9     13.4
+H15_dualterm(ref30/5)    549.8   671.1     10.0
+S5_critical(25)          642.2   711.1     13.5
+H30_S5                   906.3   997.5     20.5
+S10_random              1071.3  1145.8     26.8
+queue_mpc_H20_S5        2548.3  3060.3     27.1
+san_francisco done
+nyc_brooklyn done
+shenzhen_downtown_west done
+washington_dc done
+shenzhen_north done
+                      city  zones   H   S   nvars        lp_ms
+0            san_francisco     10  10   1    2010    10.334641
+1            san_francisco     10  10   5    9290    43.230016
+2            san_francisco     10  10  10   18390   101.976707
+3            san_francisco     10  20   1    4010    18.464979
+4            san_francisco     10  20   5   19290   103.800275
+5            san_francisco     10  20  10   38390   229.887838
+6            san_francisco     10  30   1    6010    30.193824
+7            san_francisco     10  30   5   29290   169.038161
+8            san_francisco     10  30  10   58390   361.404713
+9             nyc_brooklyn     14  10   1    3934    14.341026
+10            nyc_brooklyn     14  10   5   18158    65.643611
+11            nyc_brooklyn     14  10  10   35938   134.625598
+12            nyc_brooklyn     14  20   1    7854    39.097515
+13            nyc_brooklyn     14  20   5   37758   231.720665
+14            nyc_brooklyn     14  20  10   75138   546.878882
+15            nyc_brooklyn     14  30   1   11774    96.426420
+16            nyc_brooklyn     14  30   5   57358   511.968446
+17            nyc_brooklyn     14  30  10  114338  1205.183599
+18  shenzhen_downtown_west     17  10   1    5797    22.362613
+19  shenzhen_downtown_west     17  10   5   26741   150.842922
+20  shenzhen_downtown_west     17  10  10   52921   300.572860
+21  shenzhen_downtown_west     17  20   1   11577    47.287607
+22  shenzhen_downtown_west     17  20   5   55641   290.250706
+23  shenzhen_downtown_west     17  20  10  110721   663.789900
+24  shenzhen_downtown_west     17  30   1   17357    78.778751
+25  shenzhen_downtown_west     17  30   5   84541   491.572053
+26  shenzhen_downtown_west     17  30  10  168521  1199.113357
+27           washington_dc     18  10   1    6498    39.563700
+28           washington_dc     18  10   5   29970   187.707263
+29           washington_dc     18  10  10   59310   322.382942
+30           washington_dc     18  20   1   12978    73.880938
+31           washington_dc     18  20   5   62370   447.197737
+32           washington_dc     18  20  10  124110   960.964969
+33           washington_dc     18  30   1   19458   128.497186
+34           washington_dc     18  30   5   94770   797.165674
+35           washington_dc     18  30  10  188910  2070.616708
+36          shenzhen_north     23  10   1   10603    40.690888
+37          shenzhen_north     23  10   5   48875   184.444248
+38          shenzhen_north     23  10  10   96715   390.454693
+39          shenzhen_north     23  20   1   21183    87.633733
+40          shenzhen_north     23  20   5  101775   646.369563
+41          shenzhen_north     23  20  10  202515  1400.017617
+42          shenzhen_north     23  30   1   31763   165.127539
+43          shenzhen_north     23  30   5  154675  1356.527626
+44          shenzhen_north     23  30  10  308315  3170.915863

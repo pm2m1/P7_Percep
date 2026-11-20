@@ -1,0 +1,10 @@
+135e1e591d898b1d09ed4011ab30bb4ac8569349cf76dee560fdf159004fedcf  decisions/addons_screening_plan.md
+c68f5dd2b029db62a2a1a7fbb1ef9565aec278f0100eb80a4e7568032fbc696a  configs/addons_v4.json
+ed268166fc8f090e2b2e5ab86c407348117667cbda3206cbc571be69a0e00473  policies/policies_v4.py
+ec55b37fd1f9e7ecf13b5db870cbf9e46d3d65fd09e7882e0072c29f12bb97c7  policies/mpc_lp_queue_v2.py
+18ae47e8aa8ac57925ae87647323afd5a95f7e1e9431cb9264f369a22dd236af  experiments/run_v4.py
+Wed Oct 21 08:17:19 UTC 2026
+# analysis script hashed before any screening result:
+e340926e48e6c6d95337203e2e6d53965a7839ac375a894ed00d6bbfdcc5d9b9  experiments/analyze_addons.py
+6b04d2526b2c26a74b9bf81c274aaef855f06ddca584f167147f58e1fef1ea59  experiments/run_addons_resumable.py
+Wed Oct 21 08:18:09 UTC 2026

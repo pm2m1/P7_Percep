@@ -1,0 +1,2 @@
+{'no_options': 0, 'uniform_bonus': 1.839468203050418e-16, 'soft_lam0': 2.195272236518557e-16, 'dual_vs_finite_diff': 2.9203306439740118e-12}
+LP v3 PARITY/SANITY PASS (dual vs +1-vehicle finite difference max abs gap: 2.92e-12 $; LP duals are subgradients, small gaps expected at degenerate vertices)

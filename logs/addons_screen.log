@@ -1,0 +1,35 @@
+p03 stationary rc=0 670s
+p03 surge rc=0 906s
+p03 collapse rc=0 778s
+p03 drift rc=0 884s
+p03 shock_drift rc=0 905s
+p03 false_spike rc=0 706s
+p03 wrong_forecast rc=0 902s
+p03 correlated rc=0 892s
+time limit; re-launch
+balk30 stationary rc=0 447s
+balk30 surge rc=0 435s
+balk30 collapse rc=0 369s
+balk30 drift rc=0 424s
+balk30 shock_drift rc=0 414s
+balk30 false_spike rc=0 416s
+balk30 wrong_forecast rc=0 427s
+balk30 correlated rc=0 416s
+p06 stationary rc=0 270s
+p06 surge rc=0 282s
+p06 collapse rc=0 231s
+p06 drift rc=0 287s
+p06 shock_drift rc=0 287s
+p06 false_spike rc=0 283s
+p06 wrong_forecast rc=0 279s
+p06 correlated rc=0 272s
+p015 stationary rc=0 284s
+p015 surge rc=0 283s
+time limit; re-launch
+p015 collapse rc=0 253s
+p015 drift rc=0 288s
+p015 shock_drift rc=0 281s
+p015 false_spike rc=0 289s
+p015 wrong_forecast rc=0 287s
+p015 correlated rc=0 265s
+STAGE DONE

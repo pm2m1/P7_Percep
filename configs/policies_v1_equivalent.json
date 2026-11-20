@@ -1,0 +1,12 @@
+{
+ "ed":          {"kind": "ed"},
+ "reactive":    {"kind": "reactive", "k": 3},
+ "mpc_point":   {"kind": "mpc", "est": "none", "H": 10, "S": 1},
+ "oracle_pf":   {"kind": "mpc", "est": "oracle", "H": 10, "S": 1},
+ "mpc_ewma":    {"kind": "mpc", "est": "ewma", "alpha": 0.3, "H": 10, "S": 1},
+ "cusum_mpc":   {"kind": "mpc", "est": "cusum", "cusum_h": 5.0, "H": 10, "S": 1},
+ "smpc":        {"kind": "mpc", "est": "none", "H": 10, "S": 5, "sigma": 0.25, "unc": "fixed"},
+ "ewma_smpc":   {"kind": "mpc", "est": "ewma", "alpha": 0.3, "H": 10, "S": 5, "sigma": 0.25, "unc": "fixed"},
+ "cusum_smpc":  {"kind": "mpc", "est": "cusum", "cusum_h": 5.0, "H": 10, "S": 5, "sigma": 0.25, "unc": "fixed"},
+ "bocpd_smpc":  {"kind": "mpc", "est": "bocpd", "hazard": 0.01, "a0": 4.0, "H": 10, "S": 5, "unc": "posterior"}
+}

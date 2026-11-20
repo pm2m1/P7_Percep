@@ -1,0 +1,16 @@
+done 25 episodes 1432 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_stationary.csv
+stationary done 20:09
+done 25 episodes 1423 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_surge.csv
+surge done 20:33
+done 25 episodes 1206 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_collapse.csv
+collapse done 20:53
+done 25 episodes 1380 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_drift.csv
+drift done 21:16
+done 25 episodes 705 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_shock_drift.csv
+shock_drift done 21:28
+done 25 episodes 678 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_false_spike.csv
+false_spike done 21:39
+done 25 episodes 886 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_wrong_forecast.csv
+wrong_forecast done 22:00
+done 25 episodes 658 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/demo_correlated.csv
+correlated done 22:11

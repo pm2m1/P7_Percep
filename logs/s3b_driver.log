@@ -1,0 +1,18 @@
+q_qmpc_wc4 stationary rc=0 908s
+q_cusum_smpc stationary rc=0 58s
+q_qmpc_wc4 surge rc=0 1050s
+q_cusum_smpc surge rc=0 79s
+q_qmpc_wc4 collapse rc=0 897s
+q_cusum_smpc collapse rc=0 57s
+q_qmpc_wc4 drift rc=0 941s
+q_cusum_smpc drift rc=0 65s
+q_qmpc_wc4 shock_drift rc=0 969s
+q_cusum_smpc shock_drift rc=0 64s
+q_qmpc_wc4 false_spike rc=0 936s
+time limit; re-launch
+q_cusum_smpc false_spike rc=0 60s
+q_qmpc_wc4 wrong_forecast rc=0 918s
+q_cusum_smpc wrong_forecast rc=0 62s
+q_qmpc_wc4 correlated rc=0 1048s
+q_cusum_smpc correlated rc=0 75s
+S3B DONE

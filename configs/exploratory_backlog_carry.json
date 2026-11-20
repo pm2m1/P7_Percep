@@ -1,0 +1,12 @@
+{
+ "q_backlog_carry": {
+  "kind": "backlog_carry",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3
+ }
+}

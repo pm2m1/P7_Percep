@@ -1,0 +1,81 @@
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_stationary_tmp.csv
+20:19 done p=0.3 stationary
+done 20 episodes 324 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_surge_tmp.csv
+20:24 done p=0.3 surge
+done 20 episodes 285 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_collapse_tmp.csv
+20:29 done p=0.3 collapse
+done 20 episodes 340 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_drift_tmp.csv
+20:34 done p=0.3 drift
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_shock_drift_tmp.csv
+20:40 done p=0.3 shock_drift
+done 20 episodes 326 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_false_spike_tmp.csv
+20:45 done p=0.3 false_spike
+done 20 episodes 319 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_wrong_forecast_tmp.csv
+20:51 done p=0.3 wrong_forecast
+done 20 episodes 309 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.3_correlated_tmp.csv
+20:56 done p=0.3 correlated
+done 20 episodes 317 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_stationary_tmp.csv
+21:01 done p=1.0 stationary
+done 20 episodes 318 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_surge_tmp.csv
+21:06 done p=1.0 surge
+done 20 episodes 278 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_collapse_tmp.csv
+21:11 done p=1.0 collapse
+done 20 episodes 321 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_drift_tmp.csv
+21:16 done p=1.0 drift
+done 20 episodes 314 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_shock_drift_tmp.csv
+21:22 done p=1.0 shock_drift
+done 20 episodes 322 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_false_spike_tmp.csv
+21:27 done p=1.0 false_spike
+done 20 episodes 341 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_wrong_forecast_tmp.csv
+21:33 done p=1.0 wrong_forecast
+done 20 episodes 319 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p1.0_correlated_tmp.csv
+21:38 done p=1.0 correlated
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_stationary_tmp.csv
+21:43 done p=0.05 stationary
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_surge_tmp.csv
+21:49 done p=0.05 surge
+done 20 episodes 266 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_collapse_tmp.csv
+21:53 done p=0.05 collapse
+done 20 episodes 316 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_drift_tmp.csv
+21:58 done p=0.05 drift
+done 20 episodes 311 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_shock_drift_tmp.csv
+22:04 done p=0.05 shock_drift
+done 20 episodes 318 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_false_spike_tmp.csv
+22:09 done p=0.05 false_spike
+done 20 episodes 323 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_wrong_forecast_tmp.csv
+22:19 done p=0.05 wrong_forecast
+done 20 episodes 312 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.05_correlated_tmp.csv
+22:24 done p=0.05 correlated
+done 20 episodes 315 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_stationary_tmp.csv
+22:29 done p=0.8 stationary
+done 20 episodes 317 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_surge_tmp.csv
+22:35 done p=0.8 surge
+done 20 episodes 266 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_collapse_tmp.csv
+22:39 done p=0.8 collapse
+done 20 episodes 318 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_drift_tmp.csv
+22:44 done p=0.8 drift
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_shock_drift_tmp.csv
+22:50 done p=0.8 shock_drift
+done 20 episodes 312 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_false_spike_tmp.csv
+22:55 done p=0.8 false_spike
+done 20 episodes 315 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_wrong_forecast_tmp.csv
+23:00 done p=0.8 wrong_forecast
+done 20 episodes 309 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.8_correlated_tmp.csv
+23:05 done p=0.8 correlated
+done 20 episodes 317 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_stationary_tmp.csv
+23:11 done p=0.45 stationary
+done 20 episodes 315 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_surge_tmp.csv
+23:16 done p=0.45 surge
+done 20 episodes 264 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_collapse_tmp.csv
+23:20 done p=0.45 collapse
+done 20 episodes 313 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_drift_tmp.csv
+23:25 done p=0.45 drift
+done 20 episodes 311 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_shock_drift_tmp.csv
+23:31 done p=0.45 shock_drift
+done 20 episodes 319 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_false_spike_tmp.csv
+23:36 done p=0.45 false_spike
+done 20 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_wrong_forecast_tmp.csv
+23:41 done p=0.45 wrong_forecast
+done 20 episodes 311 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/patience/p0.45_correlated_tmp.csv
+23:47 done p=0.45 correlated
+ALLDONE

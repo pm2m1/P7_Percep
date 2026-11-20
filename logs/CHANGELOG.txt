@@ -1,0 +1,21 @@
+2026-10-19 21:45 run_v3.py: added rebalancing-LP failure guard (counted in solver_failures); policies_v3.py: RiskGate uses ReactiveFluid. Chunk A ran before these changes; neither touches policies it ran.
+Tue Oct 20 02:11:25 UTC 2026 container restart killed c_queue_qmpc_C mid-run (no output written); re-run split by scenario (C1 wrong_forecast, C2 correlated). Same frozen code/config/seeds.
+Tue Oct 20 03:15:58 UTC 2026 2nd container restart killed C2. Switched to experiments/run_confirm_resumable.py (calls frozen run_v3.py per 10-seed block; skips finished blocks).
+Verified Tue Oct 20 16:01:50 UTC 2026: archive extracts; all source hashes match; analyze_confirm.py and analyze_s3b.py re-derive P1=-16.45%, P2=+$372.27, S3b PASS from the extracted raw data.
+Wed Oct 21 22:11:49 UTC 2026 train_zone_agents.py: epochs configurable via EPOCHS env (model selection on dev seeds only).
+Thu Oct 22 01:21:52 UTC 2026 M1 model selection on dev seeds 20-24: BC 96.88%/+30.1% aband; DAgger1 97.61%/+24.1%; DAgger2 97.53%/+23.6%. Selected za_dagger1.npz (best dev profit ratio). Fresh test next.
+Thu Oct 22 03:01:32 UTC 2026 container restart killed m1_test correlated mid-run; re-run with same frozen model/config/seeds.
+Thu Nov 19 17:57:05 UTC 2026 fix1r: plan + code hashed (decisions/fix1r_plan.sha256) before any fresh-seed (1400-1419) run. Design change kmode=order decided on dev seeds 20-24; documented in the plan.
+2026-11-19 19:58 PATIENCE SWEEP rebuild preregistered: decisions/patience_plan.md (+sha256). Seeds 1500-1509, p in {0.3,1.0,0.05,0.8,0.45}, final_qA vs q_cusum_smpc. Fix1r fresh run hit the 2-h background limit after 7/8 regimes; resumed for 'correlated' only (resumable driver, no data lost).
+2026-11-19 20:13 FIX1R FRESH DONE: 640 episodes, seeds 1400-1419. psm_K3 34% calls, profit 98.72% [-1.37,-1.19], lost +2.2% [+1.7,+2.6]; F1-1/F1-3/F1-4 PASS, F1-2 FAIL (not relaxed). Write-up fix1r_results.md, stats statistics/fix1r_fresh.json. Patience sweep started (logs/patience.log).
+2026-11-19 23:47 PATIENCE SWEEP DONE: 800 episodes, seeds 1500-1509. P-1/P-2/P-3 all PASS. p=0.3 replication lost -16.9% [-17.8,-15.9], profit +0.45%. Write-up patience_results.md, stats statistics/patience_sweep.json. Two background-limit interruptions; driver resumed, partial _tmp files discarded.
+2026-11-20 00:51 DEADLINE PATIENCE rebuild preregistered: decisions/deadline_plan.md (+sha256). run_v9 adds --queue-deadline (verified exact vs run_v8 at D=0 and D=1). Seeds 1600-1609, D in {3,5,2,4}.
+2026-11-20 02:16 UTC  Shenzhen plan (price-guided + full system, seeds 1700-1719) written and hashed: decisions/shenzhen_plan.md/.sha256. Smoke test on dev seed 20 only: raw_results/shenzhen_smoke/.
+2026-11-20 03:32 UTC  Deadline test complete (640 episodes): DL-1 PASS, DL-2 PASS. deadline_results.md, statistics/deadline.json, MANIFEST claim 24. Shenzhen chunk 1 (stationary surge collapse) started.
+2026-11-20 04:28 UTC  Container restart killed Shenzhen chunk 1 during surge; stationary was complete (80/80, 0 solver failures). Partial surge discarded. A regime takes ~39 min, so chunks are cut to 2 regimes (plan allows <=3); regime order unchanged. Hashes re-verified OK.
+2026-11-20T07:39Z Shenzhen: 2nd container restart killed wrong_forecast mid-run (false_spike complete, 80 ep). Deleted wrong_forecast _tmp files; resumed wrong_forecast+correlated from scratch, same seeds/config. No outcome data from the partial run was used.
+2026-11-20T09:13Z Shenzhen complete (8 regimes, 640 ep). SZ-1,3,4,5 PASS; SZ-2 FAIL (lower CI -2.30%). 0 solver failures. shenzhen_results.md + statistics/shenzhen.json written; MANIFEST claim 25 added.
+2026-11-20T09:39Z Added submission/ (submitted abstract PDF, drafts, planning docs, claim-to-file map, decisions log).
+2026-11-20T10:58Z ED plan hashed (decisions/ed_plan.sha256) before first episode.
+2026-11-20T11:00Z ED plan v2 re-hashed BEFORE any fresh episode: verbatim ED rebalancing LP infeasible 10/50 steps on dev seed 20 smoke; added ed_fluid (floor(acc) total, same fix as reactive_fluid) as primary; verbatim ed reported. v1 hash kept as decisions/ed_plan_v1_superseded.sha256.
+2026-11-20T11:04Z ED run complete (480 ep): ED-1,2,3 PASS; reactive repro exact; ed_results.md, statistics/ed.json, MANIFEST claim 26; abstract_vs_archive.md updated (no unbacked claims).

@@ -1,0 +1,15 @@
+samples 25480 files 520 mean stay share 0.5681906342506409
+epoch 0 val CE 0.8290 val share-error 0.412
+epoch 10 val CE 0.4919 val share-error 0.225
+epoch 20 val CE 0.4451 val share-error 0.199
+epoch 30 val CE 0.4323 val share-error 0.195
+epoch 40 val CE 0.4182 val share-error 0.187
+epoch 50 val CE 0.4144 val share-error 0.180
+epoch 60 val CE 0.4097 val share-error 0.179
+epoch 70 val CE 0.4211 val share-error 0.184
+epoch 80 val CE 0.4027 val share-error 0.176
+epoch 90 val CE 0.4000 val share-error 0.175
+epoch 100 val CE 0.3983 val share-error 0.175
+epoch 110 val CE 0.3948 val share-error 0.169
+epoch 119 val CE 0.3919 val share-error 0.171
+saved raw_results/gaps/models/za_dagger2.npz best val CE 0.3906309902667999

@@ -1,0 +1,67 @@
+done 20 episodes 283 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_stationary_tmp.csv
+00:56 done D=3 stationary
+done 20 episodes 293 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_surge_tmp.csv
+01:01 done D=3 surge
+done 20 episodes 252 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_collapse_tmp.csv
+01:05 done D=3 collapse
+done 20 episodes 303 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_drift_tmp.csv
+01:10 done D=3 drift
+done 20 episodes 300 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_shock_drift_tmp.csv
+01:15 done D=3 shock_drift
+done 20 episodes 295 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_false_spike_tmp.csv
+01:20 done D=3 false_spike
+done 20 episodes 304 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_wrong_forecast_tmp.csv
+01:25 done D=3 wrong_forecast
+done 20 episodes 294 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d3_correlated_tmp.csv
+01:30 done D=3 correlated
+done 20 episodes 300 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_stationary_tmp.csv
+01:35 done D=5 stationary
+done 20 episodes 302 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_surge_tmp.csv
+01:40 done D=5 surge
+done 20 episodes 255 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_collapse_tmp.csv
+01:44 done D=5 collapse
+done 20 episodes 301 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_drift_tmp.csv
+01:49 done D=5 drift
+done 20 episodes 303 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_shock_drift_tmp.csv
+01:54 done D=5 shock_drift
+done 20 episodes 309 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_false_spike_tmp.csv
+02:00 done D=5 false_spike
+done 20 episodes 315 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_wrong_forecast_tmp.csv
+02:05 done D=5 wrong_forecast
+done 20 episodes 302 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d5_correlated_tmp.csv
+02:10 done D=5 correlated
+ALLDONE
+=== chunk 2: D=2,4 ===
+done 20 episodes 447 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_stationary_tmp.csv
+02:17 done D=2 stationary
+done 20 episodes 306 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_surge_tmp.csv
+02:23 done D=2 surge
+done 20 episodes 257 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_collapse_tmp.csv
+02:27 done D=2 collapse
+done 20 episodes 307 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_drift_tmp.csv
+02:32 done D=2 drift
+done 20 episodes 296 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_shock_drift_tmp.csv
+02:37 done D=2 shock_drift
+done 20 episodes 300 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_false_spike_tmp.csv
+02:42 done D=2 false_spike
+done 20 episodes 305 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_wrong_forecast_tmp.csv
+02:47 done D=2 wrong_forecast
+done 20 episodes 294 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d2_correlated_tmp.csv
+02:52 done D=2 correlated
+done 20 episodes 303 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_stationary_tmp.csv
+02:57 done D=4 stationary
+done 20 episodes 304 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_surge_tmp.csv
+03:02 done D=4 surge
+done 20 episodes 257 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_collapse_tmp.csv
+03:06 done D=4 collapse
+done 20 episodes 306 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_drift_tmp.csv
+03:12 done D=4 drift
+done 20 episodes 302 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_shock_drift_tmp.csv
+03:17 done D=4 shock_drift
+done 20 episodes 303 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_false_spike_tmp.csv
+03:22 done D=4 false_spike
+done 20 episodes 307 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_wrong_forecast_tmp.csv
+03:27 done D=4 wrong_forecast
+done 20 episodes 304 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/deadline/d4_correlated_tmp.csv
+03:32 done D=4 correlated
+ALLDONE

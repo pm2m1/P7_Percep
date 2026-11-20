@@ -1,0 +1,79 @@
+{
+ "bocpd_smpc": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 10,
+  "S": 5,
+  "unc": "posterior"
+ },
+ "bocpd_smpc_corr": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 10,
+  "S": 5,
+  "unc": "posterior",
+  "corr": true
+ },
+ "bocpd_smpc_globallocal": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 10,
+  "S": 5,
+  "unc": "posterior",
+  "global_local": true
+ },
+ "bocpd_smpc_matchfirst": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 10,
+  "S": 5,
+  "unc": "posterior",
+  "match_first": true
+ },
+ "bocpd_smpc_H15": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 15,
+  "S": 5,
+  "unc": "posterior"
+ },
+ "bocpd_smpc_H20": {
+  "kind": "mpc",
+  "est": "bocpd",
+  "hazard": 0.01,
+  "a0": 4.0,
+  "H": 20,
+  "S": 5,
+  "unc": "posterior"
+ },
+ "point_H20": {
+  "kind": "mpc",
+  "est": "none",
+  "H": 20
+ },
+ "mpc_point": {
+  "kind": "mpc",
+  "est": "none",
+  "H": 10
+ },
+ "oracle_pf": {
+  "kind": "mpc",
+  "est": "oracle",
+  "H": 10
+ },
+ "oracle_H20": {
+  "kind": "mpc",
+  "est": "oracle",
+  "H": 20
+ }
+}

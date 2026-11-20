@@ -1,0 +1,85 @@
+{
+ "q_cusum_smpc": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed"
+ },
+ "q_sw2": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "service_bonus": 2
+ },
+ "q_sw5": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "service_bonus": 5
+ },
+ "q_sw10": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "service_bonus": 10
+ },
+ "q_qmpc_wc0": {
+  "kind": "queue_mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 0.0
+ },
+ "q_qmpc_wc1": {
+  "kind": "queue_mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 1.0
+ },
+ "q_qmpc_wc2": {
+  "kind": "queue_mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 2.0
+ },
+ "q_qmpc_wc4": {
+  "kind": "queue_mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 4.0
+ }
+}

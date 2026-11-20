@@ -1,0 +1,164 @@
+{
+ "i4_gate_alarm": {
+  "kind": "riskgate",
+  "mode": "alarm",
+  "k": 3,
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i4_gate_ferr": {
+  "kind": "riskgate",
+  "mode": "ferr",
+  "thr": 0.25,
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i4_gate_lcb": {
+  "kind": "riskgate",
+  "mode": "lcb",
+  "eps": 0.1,
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i5_fairdebt_l100": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "fair_lam": 100.0
+ },
+ "i5_fairdebt_l300": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "fair_lam": 300.0
+ },
+ "i5_fairfloor_l20": {
+  "kind": "mpc",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "fair_floor_lam": 20.0
+ },
+ "i6_greedy": {
+  "kind": "auction",
+  "mech": "greedy",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i6_clock": {
+  "kind": "auction",
+  "mech": "clock",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i6_clock_tt": {
+  "kind": "auction",
+  "mech": "clock_tt",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  }
+ },
+ "i6_greedy_mis6x1.5": {
+  "kind": "auction",
+  "mech": "greedy",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "misreport": {
+   "zone": 6,
+   "factor": 1.5
+  }
+ },
+ "i6_clock_mis6x1.5": {
+  "kind": "auction",
+  "mech": "clock",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "misreport": {
+   "zone": 6,
+   "factor": 1.5
+  }
+ },
+ "i6_clock_tt_mis6x1.5": {
+  "kind": "auction",
+  "mech": "clock_tt",
+  "mpc_spec": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "misreport": {
+   "zone": 6,
+   "factor": 1.5
+  }
+ }
+}

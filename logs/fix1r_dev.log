@@ -1,0 +1,17 @@
+done 25 episodes 342 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_stationary_tmp.csv
+16:56 done stationary
+done 25 episodes 333 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_surge_tmp.csv
+17:01 done surge
+done 25 episodes 284 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_collapse_tmp.csv
+17:06 done collapse
+done 25 episodes 328 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_drift_tmp.csv
+17:12 done drift
+done 25 episodes 320 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_shock_drift_tmp.csv
+17:17 done shock_drift
+done 25 episodes 339 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_false_spike_tmp.csv
+17:23 done false_spike
+done 25 episodes 331 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_wrong_forecast_tmp.csv
+17:28 done wrong_forecast
+done 25 episodes 309 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/fix1r/dev_correlated_tmp.csv
+17:33 done correlated
+ALLDONE

@@ -1,0 +1,28 @@
+50/80 episodes 1443s
+done 80 episodes 2340 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_stationary_tmp.csv
+04:11 done stationary
+50/80 episodes 1372s
+done 80 episodes 2180 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_surge_tmp.csv
+05:05 done surge
+50/80 episodes 1133s
+done 80 episodes 1808 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_collapse_tmp.csv
+05:35 done collapse
+ALLDONE
+50/80 episodes 1176s
+done 80 episodes 1899 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_drift_tmp.csv
+06:07 done drift
+50/80 episodes 1237s
+done 80 episodes 1987 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_shock_drift_tmp.csv
+06:40 done shock_drift
+ALLDONE
+50/80 episodes 1247s
+done 80 episodes 1991 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_false_spike_tmp.csv
+07:13 done false_spike
+50/80 episodes 1213s
+50/80 episodes 1615s
+done 80 episodes 2599 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_wrong_forecast_tmp.csv
+08:23 done wrong_forecast
+50/80 episodes 1843s
+done 80 episodes 2949 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/shenzhen/sz_correlated_tmp.csv
+09:12 done correlated
+ALLDONE

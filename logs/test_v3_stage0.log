@@ -1,0 +1,8 @@
+(a) v3==v2 none   surge: max|diff|=0.00e+00
+(a) v3==v2 cusum  correlated: max|diff|=0.00e+00
+(b) queue p=1 == no queue: max|diff|=0.00e+00
+(c) p=0.2: arrivals=11947.0 served=7627.3 abandoned=3607.8 backlog=711.9 conservation_err=-1.71e-12 wait_mean=2.63min p95=12.0min vehicles_err=6.8e-13
+(c) p=0.5: arrivals=11947.0 served=7626.7 abandoned=4118.1 backlog=202.1 conservation_err=1.34e-12 wait_mean=0.91min p95=6.0min vehicles_err=4.5e-13
+(d) queue LP p=1 == v3 LP: rel gap 6.9e-16
+    queue LP p=0.3 objective 53372 >= p=1 objective 53021: True
+STAGE-0 CORRECTNESS: PASS

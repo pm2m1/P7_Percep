@@ -1,0 +1,7 @@
+(a) run_v4 == run_v3 for CUSUM-SMPC (no balking): 142970.2944 142970.2944 True
+q2 144318.3704 aband 2513 fails 0 qcons -2.6e-12 syncs 0 lbl_p None p_hat None 58s
+lbl 144382.2149 aband 2499 fails 0 qcons 2.3e-12 syncs 0 lbl_p 0.33228661030677087 p_hat None 55s
+ma_K5 143875.6796 aband 2476 fails 0 qcons 2.8e-13 syncs 38 lbl_p None p_hat None 42s
+pat 144449.2894 aband 2516 fails 0 qcons 3.9e-12 syncs 0 lbl_p None p_hat 0.29999999999999993 53s
+q2_balk 138728.9511 aband 1478 balked 1345 fails 0 qcons 4.8e-13
+cens_balk 139799.6785 aband 1468 balked 1277 fails 0 qcons 1.9e-12

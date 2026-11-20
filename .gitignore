@@ -1,0 +1,6 @@
+raw_results/
+__pycache__/
+*_tmp*
+.venv*/
+*.pyc
+.DS_Store

@@ -1,0 +1,13 @@
+{
+ "mpc_point":        {"kind": "mpc", "est": "none", "H": 10},
+ "oracle_pf":        {"kind": "mpc", "est": "oracle", "H": 10},
+ "bocpd_smpc":       {"kind": "mpc", "est": "bocpd", "hazard": 0.01, "a0": 4.0, "H": 10, "S": 5, "unc": "posterior"},
+ "point_H15":        {"kind": "mpc", "est": "none", "H": 15},
+ "oracle_H15":       {"kind": "mpc", "est": "oracle", "H": 15},
+ "oracle_H20":       {"kind": "mpc", "est": "oracle", "H": 20},
+ "point_matchfirst": {"kind": "mpc", "est": "none", "H": 10, "match_first": true},
+ "oracle_matchfirst":{"kind": "mpc", "est": "oracle", "H": 10, "match_first": true},
+ "point_term1":      {"kind": "mpc", "est": "none", "H": 10, "terminal": 1.0},
+ "oracle_term1":     {"kind": "mpc", "est": "oracle", "H": 10, "terminal": 1.0},
+ "reactive":         {"kind": "reactive", "k": 3}
+}

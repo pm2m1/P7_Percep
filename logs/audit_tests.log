@@ -1,0 +1,30 @@
+BOCPD EXACTNESS TESTS PASS
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/tests/test_lp_v2_parity.py", line 29, in <module>
+    d.to_csv(os.path.join(ROOT, "results", "reproduction", "lp_v2_parity.csv"), index=False)
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/core/generic.py", line 3964, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/io/formats/format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/io/formats/csvs.py", line 251, in save
+    with get_handle(
+         ^^^^^^^^^^^
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/io/common.py", line 749, in get_handle
+    check_parent_directory(str(handle))
+  File "/home/claude/work/.venv-rl4amod/lib/python3.11/site-packages/pandas/io/common.py", line 616, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: '/home/claude/tourn/perceptron_p7_innovation_tournament/tests/../results/reproduction'
+     True        0.0  0.0   0.286255  0.212102   0.099784  0.074246
+V2 == V1 (deterministic policies): PASS
+fix_conservation=False: final idle+in_transit-fleet = -89.0, worst = -89.0 (fleet 1498)
+fix_conservation=True: final idle+in_transit-fleet = +0.0, worst = +0.0 (fleet 1498)
+MAX_REL_OBJ_GAP 0
+LP v2 PARITY PASS
+reproduced primary [[  50.   -84.  -142.4  -25.7]]
+sw30 vs reactive [[0.0199 0.0179 0.0219]]
+shenzhen [[-446.3 -634.3 -258.4]]
+conserv 9.094947017729282e-13 excess 4.334310688136611e-13 fails 0

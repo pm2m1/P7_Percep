@@ -1,0 +1,8 @@
+done 20 episodes 547 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_stationary.csv
+done 20 episodes 546 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_surge.csv
+done 20 episodes 457 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_collapse.csv
+done 20 episodes 553 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_drift.csv
+done 20 episodes 546 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_shock_drift.csv
+done 20 episodes 546 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_false_spike.csv
+done 20 episodes 573 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_wrong_forecast.csv
+done 20 episodes 553 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/gaps/dagger2_correlated.csv

@@ -1,0 +1,8 @@
+idea,implemented,unit_tests,no_future_info,conservation,compute,stage1_signal,promoted,notes
+1 ServiceShield,PASS,PASS,PASS,PASS,PASS,PARTIAL,PASS,"lexi eps0.02: -$56 profit, +0.9pp service_A, +3.1pp worst-zone (dev); needs a frontier test vs a fine service-weight sweep"
+2 HorizonValue,PASS,PASS,PASS,PASS,PASS,PARTIAL,FAIL,"travel rule -$287 at H_mean 15.5 vs fixed H15 -$442: within noise; dual terminal recovers ~60% of the H10 loss but H10 is not needed"
+3 DecisionCritical,PASS,PASS,PASS,PASS,PARTIAL,FAIL,FAIL,"all S5 variants within +/-$65 of random S5; critical needs +2.2 s/episode extra LPs; S10 random is better at 2x compute"
+4 RiskGate,PASS,PASS,PASS,PASS,PASS,FAIL,FAIL,"-$2.5k to -$9.4k; any switch to reactive costs more than it saves"
+5 FairDebt,PASS,PASS,PASS,PASS,PASS,PASS,PASS,"l100: worst-zone +7.6pp, max deprivation -7.3pp at -$794 vs sw10 +5.7pp/-3.7pp at -$762 (dev)"
+6 AuctionMPC,PASS,PASS,PASS,PASS,PASS,FAIL,FAIL,"-$17k to -$27k (worse than reactive for clock auctions); 10k-98k messages/episode; greedy misreport gain +3.8% [2.7,4.8]"
+7 QueueAware,PASS,PASS,PASS,PASS,PARTIAL,PASS,PASS,"queue env p=0.3: wc2 +$825 [531,1120], abandonment -11%, 7/8 scenarios positive; ~5x decision latency (~3 s p95, step = 180 s)"

@@ -1,0 +1,31 @@
+{
+ "frozen_at": "see git-free timestamp in PREREGISTRATION.md",
+ "policies_file_sha256": "6d4fb706e34dc5e1c59d642e6e556da8ac926de615a795383a81aba3078f3f81",
+ "proposed": "bocpd_smpc",
+ "primary_rival": "cusum_smpc",
+ "practical_threshold_usd": 250.0,
+ "service_margin_pp": 1.0,
+ "secondary_refs": [
+  "reactive",
+  "ed",
+  "mpc_point",
+  "smpc",
+  "ewma_smpc",
+  "cusum_mpc",
+  "mpc_ewma",
+  "oracle_pf"
+ ],
+ "service_weighted": "bocpd_smpc_sw30",
+ "recovery_ref": "oracle_pf",
+ "seeds": "300-349",
+ "scenarios": [
+  "stationary",
+  "surge",
+  "collapse",
+  "drift",
+  "shock_drift",
+  "false_spike",
+  "wrong_forecast",
+  "correlated"
+ ]
+}
