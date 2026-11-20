@@ -1,4 +1,6 @@
 # perceptron_p7_innovation_tournament
+
+> **Run it on your laptop:** `bash setup.sh`, see [SETUP.md](SETUP.md). **What the abstract claims and where each number is backed:** [submission/abstract_vs_archive.md](submission/abstract_vs_archive.md).
 Seven candidate innovations for IIT Bombay Techfest 2026 Perceptron, Problem 7 (fleet rebalancing under demand shifts), each implemented and run through a staged, preregistered tournament against tuned baselines in RL4AMOD.
 
 **Result:** only **QueueAware-MPC** (idea 7) survived.
