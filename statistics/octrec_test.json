@@ -1,0 +1,215 @@
+{
+ "n_episodes": 480,
+ "scenarios": [
+  "collapse",
+  "correlated",
+  "drift",
+  "false_spike",
+  "shock_drift",
+  "stationary",
+  "surge",
+  "wrong_forecast"
+ ],
+ "policies": [
+  "final_qA",
+  "psm_K3",
+  "reactive"
+ ],
+ "means": {
+  "final_qA": {
+   "profit": 124306.32966689917,
+   "lost": 1128.9098524119968,
+   "calls": 0.0
+  },
+  "psm_K3": {
+   "profit": 123209.89385990468,
+   "lost": 1152.007815581641,
+   "calls": 0.34
+  },
+  "reactive": {
+   "profit": 105290.54089346193,
+   "lost": 1398.4623271604728,
+   "calls": null
+  }
+ },
+ "psm_K3_vs_central": {
+  "profit": {
+   "mean": -1096.4358069945008,
+   "lo": -1190.6963569100521,
+   "hi": -1002.1752570789495,
+   "n": 20
+  },
+  "lost": {
+   "mean": 23.09796316964395,
+   "lo": 16.831958465707178,
+   "hi": 29.363967873580723,
+   "n": 20
+  },
+  "profit_rel": {
+   "mean": -0.008820434244439483,
+   "lo": -0.009578726683514302,
+   "hi": -0.008062141805364666
+  },
+  "lost_rel": {
+   "mean": 0.020460414195423573,
+   "lo": 0.014909922550276705,
+   "hi": 0.026010905840570444
+  }
+ },
+ "reactive_vs_central": {
+  "profit": {
+   "mean": -19015.78877343725,
+   "lo": -19836.733824861396,
+   "hi": -18194.8437220131,
+   "n": 20
+  },
+  "lost": {
+   "mean": 269.5524747484761,
+   "lo": 250.4072219896057,
+   "hi": 288.6977275073465,
+   "n": 20
+  },
+  "profit_rel": {
+   "mean": -0.1529752251908123,
+   "lo": -0.1595794347561982,
+   "hi": -0.14637101562542643
+  },
+  "lost_rel": {
+   "mean": 0.2387723644829194,
+   "lo": 0.22181330196967697,
+   "hi": 0.2557314269961619
+  }
+ },
+ "psm_K3_vs_reactive": {
+  "profit": {
+   "mean": 17919.352966442744,
+   "lo": 17083.113203886413,
+   "hi": 18755.592728999076,
+   "n": 20
+  },
+  "lost": {
+   "mean": -246.45451157883204,
+   "lo": -266.1570323181849,
+   "hi": -226.75199083947916,
+   "n": 20
+  }
+ },
+ "by_regime": {
+  "collapse": {
+   "psm_K3": {
+    "profit": -1107.6407410670065,
+    "lost": -1.9312889808488436
+   },
+   "reactive": {
+    "profit": -23748.023400757713,
+    "lost": 138.82216679692903
+   }
+  },
+  "correlated": {
+   "psm_K3": {
+    "profit": -2529.0800213548837,
+    "lost": 0.8777296422755398
+   },
+   "reactive": {
+    "profit": -18396.72183358465,
+    "lost": 420.3694165270751
+   }
+  },
+  "drift": {
+   "psm_K3": {
+    "profit": -883.9314139801027,
+    "lost": 18.217971015293763
+   },
+   "reactive": {
+    "profit": -19085.176103304577,
+    "lost": 270.46724153414937
+   }
+  },
+  "false_spike": {
+   "psm_K3": {
+    "profit": -580.8874316917696,
+    "lost": 15.50223554672085
+   },
+   "reactive": {
+    "profit": -17012.128971511822,
+    "lost": 302.3957231864207
+   }
+  },
+  "shock_drift": {
+   "psm_K3": {
+    "profit": -891.2545375335205,
+    "lost": 36.667145132143744
+   },
+   "reactive": {
+    "profit": -18153.17313763449,
+    "lost": 150.56773614508626
+   }
+  },
+  "stationary": {
+   "psm_K3": {
+    "profit": -746.1950363249729,
+    "lost": 13.177751868748794
+   },
+   "reactive": {
+    "profit": -16071.735235876153,
+    "lost": 317.75772238189603
+   }
+  },
+  "surge": {
+   "psm_K3": {
+    "profit": -1207.254327795656,
+    "lost": 69.99740744611094
+   },
+   "reactive": {
+    "profit": -25130.54342903515,
+    "lost": 284.57783533098456
+   }
+  },
+  "wrong_forecast": {
+   "psm_K3": {
+    "profit": -825.242946208096,
+    "lost": 32.27475368670683
+   },
+   "reactive": {
+    "profit": -14528.808075793422,
+    "lost": 271.4619560852667
+   }
+  }
+ },
+ "bars": {
+  "F1-1 calls <= 50%": true,
+  "F1-2 profit lower CI >= -1% of central": true,
+  "F1-3 lost riders upper CI <= +3% of central": true,
+  "F1-4 profit vs reactive lower CI > 0": true
+ },
+ "PASS": true,
+ "october_comparison": {
+  "central_profit": {
+   "now": 124306.32966689917,
+   "october": 124296.0
+  },
+  "reactive_profit": {
+   "now": 105290.54089346193,
+   "october": 105288.0
+  },
+  "psm_profit_gap": {
+   "now": -1096.4358069945008,
+   "october": -1083.0
+  },
+  "psm_vs_reactive": {
+   "now": 17919.352966442744,
+   "october": 17925.0
+  },
+  "psm_calls": {
+   "now": 0.34,
+   "october": 0.34
+  },
+  "psm_lost_rel": {
+   "now": 0.020460414195423573,
+   "october": 0.02
+  }
+ },
+ "profit_kept_pct": 99.11795657555605,
+ "verdict": "RECOVERED CODE REPRODUCES OCTOBER (99.1%) on its own seeds",
+ "machine": "macOS-26.6-arm64-arm-64bit arm64 python 3.11.16"
+}

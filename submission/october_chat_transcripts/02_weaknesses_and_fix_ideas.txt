@@ -1,0 +1,106 @@
+again rate our project and also tell me whats the weakest in our project still
+
+Rating an abstract and ranking its weakest points.
+
+Ratings now (assuming you add the Tsao 2018 citation):
+
+What	Score
+Abstract, against the official rubric	about 4.45/5
+Project as the finals judges will see it	about 3.9–4.1/5
+
+The project scores lower than the abstract because at the finals, judges probe the weak spots instead of reading a polished summary.
+
+Weakest points, worst first:
+
+The multi-agent fit is the single biggest weakness. P7 literally says “build a multi-agent system”, under a theme called “Agents That Compete, Cooperate, and Adapt”. Our honest status:
+The headline results come from one central planner running every step.
+The event-triggered version still needs the coordinator on 60% of steps.
+The fully decentralised agents keep 97.75% of the profit but lose almost all the service benefit (+23% lost riders).
+
+A strict judge will say it’s “a central optimiser with agents attached”. The organisers’ answer decides how much this hurts.
+
+The main result depends on a rider-behaviour assumption we made up. The waiting queue and the 30%-per-step give-up rate are our addition to the simulator, not measured from data. In the stock simulator (riders vanish immediately) our method has nothing to work with. An Optiver judge may say “you built the environment where your method wins”. We have partial defences: a sensitivity test at double the give-up rate, honest labelling, and the fact that real platforms do see cancellations. But we have no real cancellation data.
+The gains are small where money is concerned. Lost riders drop 16.5%, but profit rises only +0.3%. Under heavy load over the 12-hour day, profit actually turned negative. A trading firm’s judges will notice that.
+Innovation is a combination, not a breakthrough. Tsao 2018 is very close; our difference is riders giving up, plus shift detection, plus the coordination comparison.
+Scale and realism. The cities are small (14–17 zones), the 12-hour day is the real 3-hour pattern repeated, and there’s no traffic congestion.
+The demo. Section 8 says “a demo already runs”, but what we have is experiment code, not a presentable demo. Bibek owns this, so it must exist and look good by the finals.
+
+What to fix, in order of payoff:
+
+Multi-agent fit (by 1 Dec): make the zone agents keep the service benefit, either by improving the learned agents with reinforcement learning or by getting the coordinator under 50% of steps. This turns the biggest weakness into a headline result.
+The assumed give-up rate: estimate cancellation behaviour from any public data you can find, or show the method’s gain across a full range of rates. Say upfront: “this matters only if riders wait, and real riders do.”
+The demo: a simple visual where a surge hits, then side-by-side lost riders and profit, ours against the baseline, live.
+
+Fix #1 and #2 before the finals and the project score rises to about 4.3–4.5.
+
+What to fix, in order of payoff:
+
+Multi-agent fit (by 1 Dec): make the zone agents keep the service benefit, either by improving the learned agents with reinforcement learning or by getting the coordinator under 50% of steps. This turns the biggest weakness into a headline result.
+The assumed give-up rate: estimate cancellation behaviour from any public data you can find, or show the method’s gain across a full range of rates. Say upfront: “this matters only if riders wait, and real riders do.”
+The demo: a simple visual where a surge hits, then side-by-side lost riders and profit, ours against the baseline, live.
+
+Fix #1 and #2 before the finals and the project score rises to about 4.3–4.5.
+
+Lets do a research of how can we fix this, deep research about it and think of the innovative ideas and also which is novel too and then we will test all of the ideas and then we will finalise, for the ideas think like a researcher in this field who is perfect and has a mastery of it, innovate and see if its already done or not if not then we can test, use all the connectors and all the inofrmation you have first do the research and get the ideas by thinking yourself and also by deep diving into our problem and the literature available and deep diving into it and then get ideas and then we will test when i say you to.
+
+Starting the research phase: first a quick check of what our own diagnostics say about why the agents fail, then a literature sweep for each candidate idea.
+
+I’ve finished the research and written up 9 ideas. Nothing is tested yet; I’ll start when you say so.
+
+Our own data showed the real causes first:
+
+The trigger is the problem, not the agents. The event-triggered version calls the coordinator on 74% of steps during demand shifts. It fires on every new alarm, and zone detectors keep re-alarming after the shift is already planned for. In calm periods it’s only 20%. Between calls, it already loses no more riders than the central planner in surges.
+The learned agents fail at one specific moment: when queues build and many zones need to send cars to a few busy zones at once. They were trained to copy where idle cars went, not to protect waiting riders.
+Demand is concentrated: 4 of Brooklyn’s 14 zones carry most requests. The rest are mainly sources of spare cars, which suits a donor/recipient market.
+
+Fix #1, making it truly multi-agent:
+
+Idea	What it does	Novelty	Chance
+A1. Surprise-gated coordination	A zone calls the coordinator only when reality drifts from the plan by enough dollars (priced using the planner’s own values for cars and waiting riders) and the shift looks real	Moderate. Triggered control exists in engineering; this trigger for fleets is new	High, cheapest
+A2. Branch-following agents	The planner already builds 5 alternative futures; each zone picks the one matching what it sees, with no call needed	Moderate	Medium
+A3. Price-and-quota market	Zones trade spare cars with neighbours using prices set by the planner, not bids, so the market can’t be gamed like our failed auction	Moderate to good; best story for “Agents That Compete, Cooperate”	Medium, riskier
+A4. Learned agents that fix stale plans	Agents get the last central plan and learn only the correction, with errors near queues penalised more	Moderate	Medium
+A5. Multi-agent reinforcement learning	Fine-tune the A4 agents together on profit minus lost riders	Low	Finals only
+
+Fix #2, the assumed give-up rate:
+
+No open dataset gives real “cancel vs wait time” numbers.
+A DiDi study estimated them from 3.5M orders but didn’t publish them.
+A field experiment on 1.4M rides shows riders’ abandonment shifts 6–20% when the displayed wait changes.
+A new NeurIPS 2026 cancellation dataset (SurvCancel) exists, but I couldn’t confirm it’s public.
+Simulation papers assume riders wait 5–10 minutes at most. Our setting means about 10 minutes on average: inside the assumed range, but still an assumption.
+B1. Patience sweep: test give-up rates from 5% to 100% per step. 100% is the original simulator, where unserved riders vanish. This shows where our method helps and that it’s safe when riders don’t wait. It directly answers “you built the environment where you win”.
+B2. Realistic patience shapes: hard deadlines, or patience that wears out faster the longer riders wait.
+B3. Patience-robust planning (new method): plan for impatient and patient riders at once instead of guessing one rate. I found no paper doing this. It also explains why add-on D failed: plugging in the “true” rate made the planner wait too long.
+
+Recommended order: A1 first, then B1 and B2 (they run in the background), then A2, B3, A3, A4. A5 only if a gap remains. Same strict protocol as before: screen on development seeds, freeze settings and pass bars before testing, confirm on fresh seeds 1200–1219.
+
+Draft pass bars for #1:
+
+coordinator on 50% of steps or fewer;
+at least 99% of central profit;
+lost riders no more than 3% above central.
+
+Honest expectation: A1 should clear the coordinator bar. A3 or A4 decides whether we can say “real multi-agent” without caveats. B1 plus B3 turns the give-up-rate weakness into a defended result.
+
+Everything is in research_fixes_ideas.md in the project folder. Say “test” and I’ll start with A1 and B1.
+
+Sources:
+
+Tsao, Iglesias & Pavone 2018: Stochastic MPC for AMoD
+MobiWave: drift-guided selective optimisation for fleet rebalancing (2026)
+Robbennolt et al.: distributed ADMM dispatch for shared autonomous EVs
+Event-triggered multi-agent RL with communication (ETCNet)
+MARL for distributed event-triggered control
+Economic MPC with triggered evaluations (AIChE 2014)
+Jungel, Parmentier & Schiffer: learning-based online optimisation for AMoD (IJOC 2025) · Zotero
+Gammelli et al.: GNN reinforcement learning for AMoD and bi-level graph RL
+Competitive multi-operator RL for pricing and rebalancing (2026)
+Liu et al.: adaptive dispatching with DiDi cancellation data
+Yu, Zhang & Zhou: Delay information in virtual queues (Management Science)
+SurvCancel dataset (NeurIPS 2026)
+Yao & Bekhor: ridesharing simulation with cancellations
+Jacobsen et al.: combined stochastic and robust MPC for EAMoD (TR-C 2026) · Zotero
+Predictive chance-constraint rebalancing for MoD
+
+Import these 2 into Zotero · or download for EndNote

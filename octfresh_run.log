@@ -1,0 +1,56 @@
+frozen files: all hashes match
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16 | jobs 5
+50/60 episodes 136s
+done 60 episodes 168 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_stationary_tmp.csv
+18:12 done stationary
+50/60 episodes 139s
+done 60 episodes 179 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_surge_tmp.csv
+18:15 done surge
+50/60 episodes 121s
+done 60 episodes 153 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_collapse_tmp.csv
+18:17 done collapse
+50/60 episodes 151s
+done 60 episodes 192 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_drift_tmp.csv
+18:21 done drift
+50/60 episodes 160s
+done 60 episodes 196 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_shock_drift_tmp.csv
+18:24 done shock_drift
+50/60 episodes 136s
+done 60 episodes 170 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_false_spike_tmp.csv
+18:27 done false_spike
+50/60 episodes 126s
+done 60 episodes 159 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_wrong_forecast_tmp.csv
+18:29 done wrong_forecast
+50/60 episodes 122s
+done 60 episodes 155 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octfresh/of_correlated_tmp.csv
+18:32 done correlated
+{
+ "n_episodes": 480,
+ "means": {
+  "final_qA": {
+   "profit": 124788.89182586905,
+   "lost": 1132.4904473611052,
+   "calls": 0.0
+  },
+  "psm_K3": {
+   "profit": 123664.53562631237,
+   "lost": 1158.5457980888957,
+   "calls": 0.34
+  },
+  "reactive": {
+   "profit": 105866.70154233505,
+   "lost": 1402.0598945833422,
+   "calls": null
+  }
+ }
+}
+psm_K3           profit -0.90% [-0.95,-0.85]  lost +2.3% [+1.8,+2.8]
+reactive         profit -15.16% [-15.85,-14.48]  lost +23.8% [+21.9,+25.7]
+{'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': True, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True} PASS
+
+=== Recovered October agents, FRESH seeds 1900-1919 ===
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16
+  price-guided keeps 99.10% of central [99.05, 99.15]; lost riders +2.3% [+1.8, +2.8]; calls 0.34
+  vs reactive: 17798 per episode
+VERDICT: ALL 4 FIX-1 BARS PASS on fresh seeds {'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': True, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True}
+ALLDONE

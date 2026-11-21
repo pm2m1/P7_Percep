@@ -1,0 +1,174 @@
+Request
+cat /tmp/claude-0/-home-claude/606056ec-96d0-59a1-ace2-389539387568/tasks/b034u1ndm.output | tail -8; ls raw_results/b3 | grep -v -E "meta|manifest" | sed 's/_[a-z_]*\.csv//' | sort | uniq -c; cat statistics/b3_screen.json 2>/dev/null | head -40; echo "$(date -u) B3 stopped at 2-h limit; waiting for user." >> logs/CHANGELOG.txt
+Response
+done 10 episodes 336 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/b3/screen_p0.6_collapse.csv
+done 10 episodes 391 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/b3/screen_p0.6_stationary.csv
+ },
+ "PROCEED": true
+}
+done 20 episodes 778 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/b3/confirm_p0.1_surge.csv
+
+[killed]
+      1 confirm_p0.1
+      8 screen_p0.1
+      8 screen_p0.6
+{
+ "0.1": {
+  "d_profit": {
+   "mean": -103.43862539739857,
+   "lo": -286.08497035737986,
+   "hi": 79.20771956258272,
+   "n": 5
+  },
+  "d_profit_rel": -0.0008200427914765788,
+  "lo_rel": -0.002268030117280157,
+  "d_aband": {
+   "mean": -12.046756592970658,
+   "lo": -19.873113543170938,
+   "hi": -4.220399642770377,
+   "n": 5
+  },
+  "n_regimes": 8
+ },
+ "0.6": {
+  "d_profit": {
+   "mean": 32.780782149255536,
+   "lo": -62.62193815968656,
+   "hi": 128.18350245819764,
+   "n": 5
+  },
+  "d_profit_rel": 0.0002659106422998602,
+  "lo_rel": -0.0005079756706928528,
+  "d_aband": {
+   "mean": -9.663137643953895,
+   "lo": -16.40356480083637,
+   "hi": -2.922710487071419,
+   "n": 5
+  },
+  "n_regimes": 8
+ },
+ "PROCEED": true
+}
+
+B3 has stopped at the 2-hour background limit, partway through. Nothing is lost, and the script resumes from where it stopped.
+
+The sanity screen passed (development seeds), comparing planning across three give-up rates with planning for 30% only:
+
+True give-up rate	Profit change	Lost-rider change
+10%	−0.08% (could be zero)	−12 riders per episode (statistically clear)
+60%	+0.03% (could be zero)	−10 riders per episode (statistically clear)
+
+So planning across several rates breaks nothing and slightly cuts lost riders, by about 1%. Its profit effect looks close to zero, so the fresh test will decide whether it truly helps.
+
+Fresh-seed test: only 1 of 32 runs is done. Each run takes about 13 minutes, because the six-scenario plan is slower to solve, so it needs about 6.5 more hours, i.e. three or four more background windows.
+
+My recommendation: the screen suggests B3’s effect is small, a modest service gain at roughly zero profit cost. It probably won’t change the headline. There are two ways to go:
+
+“continue”: finish B3 as pre-registered, about 6.5 hours. That’s the rigorous option and it gives a clean yes/no.
+“stop B3”: record it as screened only (no harm, small service gain, not confirmed) and move on to the demo or the 1 Dec report.
+
+Which do you want?
+
+What we planned to test and what we got give me and then i will tell u what to do with improvement to our novelty.
+
+We planned 9 ideas. 3 have been tested, 5 have not, and 1 (B4) is a calibration argument rather than an experiment.
+
+Fix #1, making it truly multi-agent:
+
+Idea	Plan	Result
+A1. Smarter coordinator calls	Call the coordinator on 50% of steps or fewer, keeping 99% of central profit and at most 3% more lost riders	Failed (development seeds, 3 rounds, 15 variants)
+A2. Agents follow the plan branch matching what they see	Fewer calls through local choices	Not tested
+A3. Price-and-quota market between neighbouring zones	The best fit for Theme 4’s “compete and cooperate”	Not tested
+A4. Learned agents that correct stale plans	Make the fully decentralised version keep the service benefit	Not tested
+A5. Multi-agent reinforcement learning	Finals stretch	Not tested
+
+A1’s detail:
+
+Best trade-off: the old rule (“call on any alarm, or every 5 steps”) stays best: 60% calls, 99.3% of profit, +1.3% lost riders.
+Below 50% calls, quality drops: −1.4% to −2.3% profit and +9% to +23% lost riders.
+Plan tracking (zones correcting the stale plan with their neighbours) didn’t help.
+Lesson: calling when demand moves beats calling often, and a stale plan costs about 1% even in calm demand.
+
+Fix #2, the assumed give-up rate:
+
+Idea	Plan	Result
+B1. Patience sweep, 5% to 100%	Show where the method helps, and that it’s safe when riders don’t wait	One bar passed, one failed (fresh seeds)
+B2. Realistic patience shapes (deadlines, patience that wears out)	Robustness to the shape of rider behaviour	Not tested
+B3. Planning for several give-up rates at once	Novel; no prior paper found	Screen passed; fresh test 1 of 32 runs done
+B4. Calibration from data and literature	Back up the 30% assumption	Done in writing
+
+B1 detail (fresh seeds, vs the tuned baseline):
+
+12–20% fewer lost riders at every patience level — passed.
+Profit: +1.1% when riders are patient, breaking even at about a 45% give-up rate.
+When riders don’t wait at all: −0.72% profit, which fails the −0.5% safety bar.
+Replication: the original Brooklyn result held on new seeds (+0.32% profit, −16.3% lost riders).
+Telling the planner the true rate trades profit for service; it doesn’t fix both.
+
+B3 so far (development seeds): profit effect about zero, about 1% fewer lost riders. Small.
+
+B4: our assumed rate means riders wait about 10 minutes on average. That matches the literature’s assumptions (a 5–10 minute maximum wait) and RL4AMOD’s own default of 10 minutes in its SUMO simulator. No public dataset gives real “cancel vs wait time” numbers.
+
+What this means for novelty:
+
+Nothing tested so far adds a new working mechanism. A1 failed, and B3 looks small.
+What did strengthen is credibility. The service benefit survives a full sweep of rider patience, and the main result replicated. That lifts Evaluation Rigour and answers “you built the environment where you win”. It doesn’t lift Innovation.
+The untested ideas with the best chance of new working results are A4 (learned agents that keep the service benefit) and A3 (a price-guided market, the closest to Theme 4’s “compete”).
+
+All results are in a1_results.md and b1_results.md; B3 is paused. Tell me what you want to change for novelty, and whether B3 should continue.
+
+Lets complete Fix #1, making it truly multi-agent then i will tell u to move to Fix #2, the assumed give-up rate.
+
+I’ll work through A2, A3 and A4 in order. One question has to be answered first, because A1 left it open and it decides how A2–A4 should be built: between coordinator calls, where exactly does the stale plan lose money? Is it the passenger serving decisions (which riders each zone serves with its cars) or the repositioning decisions (where spare cars go)? I’ll run a short diagnostic on development seeds that refreshes one of them at a time.
+
+The diagnostic is running, about 30–40 minutes. It compares, on development seeds:
+
+the plain stale plan, with the coordinator called every 5 steps;
+the same, with fresh passenger-serving decisions every step;
+the same, with fresh repositioning decisions every step.
+
+Whichever closes the gap to the central planner tells me what the zone agents in A2–A4 need to compute locally. One early clue: between calls, every multi-agent variant so far (including the learned agents) served riders with a simple highest-fare-first rule, which ignores where each trip leaves the car. If the diagnostic points there, that’s a cheap and genuinely local fix.
+
+The Fix #1 test is running. The plan was frozen and hashed first; B3 stays paused, as you asked.
+
+What the diagnostic changed. Earlier multi-agent attempts failed mainly because zones served riders highest-fare-first between coordinator calls, not because of where they moved spare cars. So each idea now uses a local serving rule priced by the coordinator:
+
+A3 (price-guided zones): the coordinator broadcasts what a car is worth in each zone, and each zone decides alone which of its riders to serve.
+A2 (branch-following): the same, plus each zone follows the plan for whichever demand forecast matches what it actually sees.
+A4 (learned agents): the existing learned zone agents move spare cars every step and serve riders with the price-guided rule. The coordinator only refreshes the prices every 5 or 10 steps.
+
+How it runs:
+
+Screening: 8 variants on development seeds, about 1 hour.
+Fresh-seed test, automatically, for at most two variants that qualify: coordinator on 40% of steps or fewer, at least 99% of central profit, and at most 3% more lost riders.
+
+That’s about 4 hours in total. The 2-hour background limit will probably stop it once, and I’ll report where it stood.
+
+The Fix #1 run stopped at the 2-hour limit, after screening and 11 of 16 fresh-test runs. Screening passed, with one variant qualifying. About 35 minutes remain.
+
+Screening results (development seeds; profit and lost riders relative to the central planner):
+
+Variant	Coordinator calls	Profit	Lost riders
+A3: price-guided zones, call every 3 steps	34%	99.07%	+2.1% ✅ qualifies
+A3: same, call every 5 steps	20%	98.7%	+4.2%
+A3: same, call every 10 steps	10%	98.8%	+8.0%
+A4: learned agents + price-guided serving, every 5 steps	20%	98.8%	+3.7%
+A4: same, every 10 steps	10%	98.75%	+5.6%
+A2: branch-following, every 5 steps	20%	98.4%	+5.1%
+A3 without the “waiting rider” value (ablation)	20%	94.0%	+45%
+A1’s best rule at a similar call rate (stale plan, every 3 steps)	34%	98.5%	+13.8%
+
+What this shows:
+
+Price-guided local serving is a real mechanism. At the same 34% call rate, it cuts the extra lost riders from +13.8% to +2.1% and lifts profit from 98.5% to 99.07%. It’s the first variant to clear all three development bars.
+A4 improved greatly but just misses the profit bar. The learned agents go from +23% extra lost riders (original version) to +3.7–5.6%, with the coordinator only refreshing prices every 5–10 steps.
+Valuing waiting riders is essential. Without it, zones hold cars back and lose 45% more riders.
+A2 (branch-following) adds nothing on top of price-guided serving.
+
+Now running: the fresh-seed test of “price-guided zones, every 3 steps” against the central planner and the rule-based allocator, with 5 of 16 runs left. Say “continue” and I’ll finish it and give you the pass/fail verdict.
+
+continue
+
+The fresh-seed test has resumed. The frozen files were checked unchanged first. Five runs remain, about 35 minutes, then the pre-registered analysis runs automatically and I’ll give you the verdict.
+
+Fix #1 passed all four pre-registered bars on fresh seeds. Writing it up.

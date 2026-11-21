@@ -1,0 +1,62 @@
+frozen files: all hashes match
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16 | jobs 5
+50/60 episodes 186s
+done 60 episodes 235 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_stationary_tmp.csv
+14:51 done stationary
+50/60 episodes 185s
+done 60 episodes 232 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_surge_tmp.csv
+14:55 done surge
+50/60 episodes 151s
+done 60 episodes 190 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_collapse_tmp.csv
+14:58 done collapse
+50/60 episodes 173s
+done 60 episodes 218 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_drift_tmp.csv
+15:02 done drift
+50/60 episodes 171s
+done 60 episodes 218 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_shock_drift_tmp.csv
+15:06 done shock_drift
+50/60 episodes 176s
+done 60 episodes 222 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_false_spike_tmp.csv
+15:09 done false_spike
+50/60 episodes 172s
+done 60 episodes 219 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_wrong_forecast_tmp.csv
+15:13 done wrong_forecast
+50/60 episodes 167s
+done 60 episodes 212 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/octrep/or_correlated_tmp.csv
+15:17 done correlated
+{
+ "n_episodes": 480,
+ "means": {
+  "final_qA": {
+   "profit": 124306.32966689917,
+   "lost": 1128.9098524119968,
+   "calls": 0.0
+  },
+  "psm_K3": {
+   "profit": 122785.62558200913,
+   "lost": 1144.0604154898444,
+   "calls": 0.34
+  },
+  "reactive": {
+   "profit": 105290.54089346193,
+   "lost": 1398.4623271604728,
+   "calls": null
+  }
+ }
+}
+psm_K3           profit -1.22% [-1.29,-1.15]  lost +1.3% [+0.9,+1.8]
+reactive         profit -15.30% [-15.96,-14.64]  lost +23.9% [+22.2,+25.6]
+{'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': False, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True} FAIL
+
+=== October replication (seeds 1300-1319) ===
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16
+  central_profit   now  124,306.330   October  124,296.000
+  reactive_profit  now  105,290.541   October  105,288.000
+  psm_profit_gap   now   -1,520.704   October   -1,083.000
+  psm_vs_reactive  now   17,495.085   October   17,925.000
+  psm_calls        now        0.340   October        0.340
+  psm_lost_rel     now        0.013   October        0.020
+  price-guided keeps 98.78% of central [98.71, 98.85]   (October 99.13%; rebuild on 1400-1419: 98.72%)
+  pass bars (same as Fix 1): {'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': False, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True} NOT ALL PASS
+VERDICT: REBUILT CODE DOES NOT REPRODUCE OCTOBER -> the gap is an implementation difference
+ALLDONE

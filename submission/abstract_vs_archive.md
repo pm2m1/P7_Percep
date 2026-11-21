@@ -28,21 +28,21 @@
 
 | Abstract § | Claim | Abstract | Rebuilt | Matters? |
 |---|---|---|---|---|
-| 7 | **Price-guided profit vs central** | **99.1%** | **98.7%** | **YES. Crosses the 99% line. Never say 99.1% again.** |
+| 7 | **Price-guided profit vs central** | **99.1%** | **98.7%** | **YES. 99.13% was a real preregistered run (seeds 1300–1319, all 4 bars passed), but its files were lost; only the chat transcript survives (submission/october_chat_transcripts/). The rebuild from the written spec on seeds 1400–1419 gives 98.7% and fails the 99% bar. Lead with 98.7%; mention 99.1% only as the original run. On October's own seeds the rebuild gives 98.78%, so the gap was the lost code. **21 Nov: October code recovered (octrec_recovery.md); on seeds 1300–1319 it gives 99.12% [99.04, 99.19], +2.0%, all 4 bars PASS = October reproduced.** **Fresh seeds 1900–1919: 99.10% [99.05, 99.15], +2.3%, all 4 bars PASS. 99.1% is confirmed again; quote it.** |
 | 7 | Price-guided lost riders vs central | +2.0% | +2.2% | No (within noise) |
 | 7 | Full-system replication, 10 new seeds | −16.3% [−17.3, −15.4], +0.32% | −16.9% [−17.8, −15.9], +0.45% | No (slightly better) |
 | 7 | Patience: profit at 60-min mean | +1.06% | +1.26% | No (better) |
 | 7 | Patience: profit if riders never wait | −0.72% | −0.70% | No |
 | 7 | Deadline patience: lower end | −20%, +0.9% | −18.7%, +0.59% (3-min deadline) | Minor. Say "19–23%, +0.6 to +1.5%" |
 | 4 | MVP surge vs reactive | +21% profit, −11% lost | +22.0%, −11.4% | No |
-| 4 | MVP 8 regimes | +18% ($124,296 vs $105,288), −19% | +19% ($125,029 vs $105,031), −20.5% | No (slightly better) |
+| 4 | MVP 8 regimes | +18% ($124,296 vs $105,288), −19% | +19% ($125,029 vs $105,031), −20.5% on fresh seeds; on the ORIGINAL seeds 1300–1319: $124,306 vs $105,291 (octrep_results.md) | No: reproduced to within $10 |
 
 ## ❌ NOT BACKED as written
 
 None. The one gap (equal-distribution on fresh seeds) was closed on 20 Nov: see ed_results.md.
 
 ## Lines to use from now on
-- "Price-guided agents keep 98.7% of central profit with the coordinator on 34% of steps (Shenzhen: 97.8%)."
+- "Price-guided agents keep 99.1% of central profit with the coordinator on 34% of steps (fresh seeds, all pass bars met)." (Shenzhen 97.8% used the rebuilt agents; the recovered agents are not yet tested on Shenzhen.)
 - "Deadline-style patience (3–12 min max wait): 19–23% fewer lost riders, +0.6% to +1.5% profit."
 - "Full system replicates on fresh seeds: −16.9% lost riders, +0.45% profit."
 - "Shenzhen, 20 fresh seeds: −8.6% lost riders, +1.32% profit."

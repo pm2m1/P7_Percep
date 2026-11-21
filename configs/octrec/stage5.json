@@ -1,0 +1,38 @@
+{
+ "K5_oct": {
+  "kind": "pso",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 4.0,
+  "prior": 0.5,
+  "mode": "mean",
+  "K": 5,
+  "vshift": 0,
+  "rmode": "neg_max",
+  "rshift": 1,
+  "rscale": 0.7
+ },
+ "K10_oct": {
+  "kind": "pso",
+  "est": "cusum",
+  "cusum_h": 5.0,
+  "H": 20,
+  "S": 5,
+  "sigma": 0.1,
+  "unc": "fixed",
+  "p_plan": 0.3,
+  "wait_cost": 4.0,
+  "prior": 0.5,
+  "mode": "mean",
+  "K": 10,
+  "vshift": 0,
+  "rmode": "neg_max",
+  "rshift": 1,
+  "rscale": 0.7
+ }
+}

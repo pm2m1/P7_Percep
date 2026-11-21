@@ -1,0 +1,132 @@
+Updated Review — Abstract (1).pdf
+Improved draft
+MY UPDATED SUBMISSION-QUALITY RATING
+8.5/10
+Previous version: 8.0/10
+
+
+
+Independent assessment of the abstract, not an official Techfest score.
+This version is better than the previous PDF. The title is clearer, the PDF's selectable text now extracts correctly, the shift-confidence calculation is described more carefully, and the comparison table explicitly distinguishes the auction's development-only evidence.
+
+It also fixes the important long-horizon statement: the profit advantage, rather than actual profit, turned negative in the final high-demand block.
+1. Compliance and presentation
+Check	Result
+All eight official abstract sections	Present
+Theme 4 and Problem 7	Correct
+Abstract within 600–900 words	Approximately 889 words
+Separate optional architecture page	Page 3
+PDF text encoding	Fixed
+Technical architecture diagram	Clear and readable
+Page layout	One awkward page break
+Novelty and agent-level claims	Still need careful qualification
+
+The approximate 889-word count joins words broken across lines and includes the title and author line. A simple whitespace counter can count some hyphenated line breaks separately, pushing the count above 900. I recommend reducing it to 820–850 words for a safe margin.
+
+On page 1, the heading “5. Stretch ambitions” appears alone at the bottom, while its content starts on page 2. Move that heading to page 2 with its paragraph; this is the most obvious remaining visual-layout defect.
+2. What still needs correcting
+There are five remaining issues I would fix.
+
+1. Qualify the claim about RL4AMOD.
+
+Section 6 says RL4AMOD immediately drops unserved requests. The distinction is narrower: the repository includes both macroscopic and SUMO-based simulation modes, and its SUMO configuration supports a maximum passenger waiting time. 
+
+StanfordASL/RL4AMOD · GitHub
+
+
+
+
+A safer statement is:
+In the RL4AMOD macroscopic configuration used in our experiments, unserved requests are not carried forward. We extend that environment with persistent passenger queues and modeled abandonment.
+
+This preserves your actual contribution without making an overly broad claim about the entire research platform.
+
+2. Soften one multi-agent claim.
+
+Section 3 says agents acting alone "lose most riders in city-wide surges." Abstract(1).pdf
+
+
+Your decentralized agents actually produced approximately 23.4% more abandonments than the central planner across the tested scenarios. That's serious, but it doesn't establish that most riders were lost.
+
+Use:
+Fully decentralized agents suffered substantially higher passenger abandonment, particularly during correlated demand surges.
+
+3. Avoid overstating originality against earlier research.
+
+The revised novelty section is stronger, but the statement that prior controllers do not include abandonment or shift detection is too categorical.
+
+For instance, Li, Dimakis and Courcoubetis (2025) already jointly consider repositioning and customer abandonment, albeit using a different mean-field game formulation. 
+
+arxiv.org
+
+
+
+
+Present your work as a reproducible integration and empirical comparison, with a specific queue-aware stochastic planning mechanism. That is defensible.
+
+4. Distinguish shift-confidence weighting from a calibrated probability.
+
+The new PDF now states the assumed prior of 0.5 and the Poisson likelihood ratio. That is more transparent.
+
+Still, unless calibration has been demonstrated, describe \(w\) as a likelihood-derived confidence weight, not as a verified probability that the alarm represents a genuine persistent change.
+
+5. Verify team and readiness claims.
+
+Page 1 now lists three members: Parth Mishra, Nirdesh Bhandari and Bibek Chaudhary. Section 8 assigns distinct roles and research credentials to all three. Abstract(1).pdf
+
+
+Check that Bibek is officially registered and that every listed credential and responsibility is accurate.
+
+The PDF also states that a multi-agent clarification query has already been sent to organizers. Keep that statement only if the query was actually submitted.
+3. Updated score against the judging rubric
+My independent estimates; not official marks.
+Criterion	Weight	Rating
+Problem understanding and relevance	20%	4.4/5
+Technical soundness and feasibility	25%	4.1/5
+Innovation and novelty	20%	3.0/5
+Clarity and abstract structure	10%	4.2/5
+Impact and evaluation rigor	15%	4.7/5
+Team fit and readiness	10%	4.2/5
+Weighted total	100%	4.05/5
+
+81/100
+Estimated rubric score
+
+
+
+
+The submission's strongest criterion is evaluation rigor. You have paired tests, fresh seeds, multiple demand regimes, two cities, solver-failure reporting, and both positive and negative experimental findings.
+
+Its weakest criterion remains scientific novelty. The writing is improving, but revising the abstract cannot by itself turn established optimization techniques into a new invention.
+4. The architecture diagram
+Page 3: cooperative zone-agent architecture
+
+The diagram now distinguishes local sensing and execution from event-triggered central optimization. It includes the passenger queue, fallback behavior, simulator feedback and the observed profit tradeoffs.
+
+
+
+
+
+
+
+
+
+
+
+
+The actual diagram in your PDF is useful and should be kept. My only substantive recommendation is to state next to the hierarchy that the headline passenger-retention results use central planning at every step, while the 99.2% result belongs to the event-triggered hybrid.
+
+The diagram already includes this distinction in its legend; make sure the abstract itself doesn't blur it.
+5. Final verdict
+Round 1 abstract
+Nearly ready
+
+8.5/10
+This is now a credible, technically substantial and well-presented submission. I would make one final editing pass rather than redesign it.
+My recommendation: Shorten the abstract by roughly 40–60 words, fix the orphaned Section 5 heading, qualify the simulator and originality claims, and verify the team information.
+
+After those corrections, I would consider the PDF ready for Round 1 submission, subject to the unresolved multi-agent eligibility interpretation.
+
+I would rate the project's current technical execution higher than its novelty. That is not necessarily disqualifying: a persuasive demonstration, a clear match to the problem statement and reproducible results can still make it a competitive entry.
+
+The most important thing now is to submit the strongest accurate version of the work you have, not inflate the claims to chase a higher rating.

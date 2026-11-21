@@ -1,0 +1,49 @@
+Use fast track connector also and other tools what u have and can we use the papers above shown its limitations and further expansions and we can then add that in our project whcih will make it novel right?
+
+Planning how to extend related work into a novel contribution.
+Loaded
+FastTrack Literature Connector and alphaXiv
+Mapping limitations to potential new additions and gaps.
+Surveying research on dynamic pricing models for shared mobility.
+
+Yes, building on what the closest papers left open is a legitimate route to novelty. But we’ve already used their main gaps: that’s exactly where our current novelty comes from. What’s left is either already crowded or gives only a small gain, so it won’t move you from “good” to “highly novel”.
+
+The closest papers’ main gaps, and where they stand:
+
+Paper	Its gap	Status
+Tsao 2018 (closest)	Every waiting rider must be served within the plan, so no one gives up	Already in our method
+Tsao 2018	Forecast trained on history, no handling of sudden demand shifts	Already in our method (shift detector plus confidence weighting)
+Aalipour 2024	Passengers “always stay in the system”; demand rate fixed	Already in our method
+Li 2025	Riders give up, but steady state only, no look-ahead controller	Already in our method
+
+What the papers list as future work, and whether it’s worth doing:
+
+Item	Already done by others?	Worth doing for us?
+Risk-averse planning (Tsao: guard against bad outcomes, not just the average)	Partly. Related approaches exist (chance constraints 2022, robust optimisation 2025), but none combines it with riders giving up or shift detection.	Only remaining option. Small gain, and it may cost average profit.
+Pricing plus rebalancing (Li)	Yes, crowded. Alwan et al. 2024 does pricing plus dispatch with queues; a 2026 paper does competing operators setting prices and rebalancing.	No. We’d also need an assumed price-sensitivity model, and it shifts away from P7.
+Traffic congestion, public transit, electric fleets (Tsao, Aalipour)	Partly	No. Our simulator can’t model these.
+Rider patience that differs by zone (Li)	—	We tested this (add-on D). It failed.
+Learned agents improved with reinforcement learning (Aalipour)	Common in general	Yes, for the finals. It targets our real weakness: the decentralised agents lose the service benefit.
+
+My recommendation:
+
+Don’t add anything untested to the abstract. It’s at 898 of 900 words, and claiming novelty from untested future-work items hurts your 5/5 on Evaluation Rigour more than it helps Innovation.
+Do add the Tsao 2018 citation (the edit from my last message). That’s the one change that matters before submission.
+One experiment is worth trying, only if you want it now: risk-averse planning that switches on only after a shift alarm, scaled by how likely the shift is real. The combination is ours, and I can implement it, preregister it and test it on fresh seeds in about 1–2 days. Best realistic gain: Innovation +0.1–0.25, about +0.03–0.05 overall. It might fail, like 3 of our last 4 add-ons.
+Better use of time, for 1 Dec and the finals: improve the learned zone agents with reinforcement learning so they keep the service benefit. That fixes the “is it really multi-agent?” weakness, which is worth far more than another add-on.
+
+I’ve added these findings to the novelty audit file in the project.
+
+Sources:
+
+Tsao, Iglesias & Pavone 2018: Stochastic MPC for AMoD (arXiv 1804.11074)
+Aalipour & Khani 2024 (arXiv 2402.01985)
+Li, Dimakis & Courcoubetis 2025: Repositioning, Ride-matching and Abandonment (arXiv 2504.02346)
+Predictive Chance Constraint Rebalancing for MoD (arXiv 2209.03214)
+Combined Stochastic and Robust Optimization for EAMoD (arXiv 2508.19933)
+Robust Vehicle Rebalancing with Deep Uncertainty (arXiv 2507.04520)
+Competitive Multi-Operator RL for Joint Pricing and Fleet Rebalancing in AMoD (arXiv 2603.05000)
+Alwan, Ata & Zhou 2024: Queueing model of dynamic pricing and dispatch control · Zotero
+Zhang, Takano & Wang 2021: Mean-CVaR approach for one-way carsharing · Zotero
+
+Import both into Zotero · or download for EndNote

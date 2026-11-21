@@ -1,0 +1,82 @@
+Is this good review if yes, give me prompt to modify abstract
+
+Mostly yes. Four of its points are real fixes, and two are overstated. I’ve folded all the valid ones into one prompt. With the cuts, the total is about 886 words including title and author line.
+
+Points I agree with:
+
+#1, the garbled PDF text, is real and the most important. The font’s letter pairs (“ft”, “fl”, “fi”) lose their meaning when the text is extracted, so a word counter or plagiarism checker sees “shiBs” and “proYt”. The fix is to turn off those letter pairs, not just change the font.
+#3: “w = P(shift real)” overstates it. It is a proper probability under our two-option model with a 50% prior, but calling it a “confidence weight” and stating the prior is safer and exact.
+#4 is a genuine error. It was the profit advantage that turned negative (−$824 vs the baseline), not the fleet’s actual profit.
+#6: the auction row needs a clearer “not directly comparable” note.
+New title: good. “Event-triggered” overclaims while the coordinator is still called on 60% of steps.
+
+Points that are overstated:
+
+“900-word maximum”: the rules say suggested length 600–900. Staying under is wise, but cutting to 800–850 would remove evidence for no gain. The 909 count comes from words split by line-break hyphens, a quirk of extracting text from the PDF.
+“Claims prior work categorically cannot model waiting riders”: we don’t claim that. Our sentence is about RL4AMOD specifically and cites the prior controllers that do model waiting.
+Innovation 3.0/5: harsher than I’d give. Realistically 3.5–4.
+It missed the Tsao 2018 citation, which matters more than most of its points. It’s included below.
+
+Also, the “demo already runs” claim is overstated (we have experiment code, not a demo), so the prompt removes it. And the multi-agent question has now been sent to the organisers, so the wording is updated.
+
+Apply ONLY the edits below. Keep layout, headings, all numbers and all other wording unchanged. Report the total word count including title and author line (target 890 or fewer).
+
+0. FONT / TEXT FIX (whole document, including the diagram page):
+   Disable typographic ligatures everywhere (CSS: font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;).
+   Use a standard text font with full Unicode mapping (e.g. Source Serif 4 or Inter).
+   After export, check that copying the PDF text gives correct words: "shifting", "shifts", "fleet", "profit", "fixed", "confidence", "drift", "after".
+
+1. Title: change to
+   "Cooperative Zone Agents and Queue-Aware Look-Ahead under Shifting Demand"
+
+2. Section 1: delete the sentence "The same pattern recurs in delivery fleets and compute clusters."
+
+3. Section 3, "Zone agents" paragraph: replace
+   "updates w = P(shift real) by a Poisson likelihood ratio against the pre-alarm level,"
+   with
+   "computes a confidence weight w that the shift is real (prior 0.5, Poisson likelihood ratio against the pre-alarm level),"
+
+4. Section 3, "Coordinator." paragraph: replace
+   "maximising expected profit; it is re-solved every step."
+   with
+   "maximising expected profit."
+
+5. Section 3, "Coordination." paragraph: after "...call the coordinator on any alarm or every 5 steps." add:
+   "Agents acting alone lose most riders in city-wide surges."
+
+6. Section 4: replace
+   "(1) Rule-based baselines: a reactive allocator (proportional to the last 3 steps' demand), and an equal-distribution allocator."
+   with
+   "(1) Rule-based baselines: reactive (proportional to the last 3 steps' demand) and equal-distribution allocators."
+   Also delete " (fresh seeds 950–969)".
+
+7. Section 5: replace
+   "in the heaviest 3-hour block profit turned negative (−$824)"
+   with
+   "in the heaviest 3-hour block the profit advantage turned negative (−$824)"
+
+8. Section 6: replace "Iglesias et al., 2018" with "Tsao, Iglesias & Pavone, 2018".
+
+9. Section 7: replace
+   "the unit is the seed; 95% CIs unless noted; preregistered"
+   with
+   "the unit is the seed; preregistered"
+   and replace
+   "(fresh seeds; auction: dev-seed screen only)"
+   with
+   "(fresh seeds; auction: separate dev-seed screen, not directly comparable)"
+
+10. Section 8: replace
+    "The MVP, both stretch goals and a demo already run;"
+    with
+    "The MVP and both stretch goals already run;"
+    and replace "(we will ask organisers)." with "(query sent to organisers)."
+
+11. Diagram page: replace "Judge: w = P(shift real)" with "Judge: confidence weight w that the shift is real (prior 0.5)". Change nothing else on the diagram.
+
+If possible, avoid splitting Section 5 across pages. Change nothing else.
+
+When you get the new PDF, send it here. I’ll check that copying the text gives correct words and recount, then you can submit.
+
+Pasted text.txt
+TXT

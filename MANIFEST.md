@@ -63,3 +63,16 @@
     experiments/run_trigger.py, experiments/trigger_driver.sh, experiments/trigger_make_timer.py, experiments/analyze_trigger.py,
     tests/test_timer_equivalence.py, decisions/trigger_plan.md (+sha256).
 - Every claim in the submitted abstract (submission/submitted_abstract.pdf) is now backed: see submission/abstract_vs_archive.md.
+- Claim 28 (diagnostic), October-replication check (seeds 1300–1319, the original October seeds, Parth's Mac, 480 episodes):
+  central $124,306 vs October $124,296; reactive $105,291 vs $105,288 (abstract MVP numbers reproduced); rebuilt price-guided
+  98.78% [98.71, 98.85] vs October 99.13% -> the 99.1/98.7 gap is the lost October code, not the seeds. Files: octrep_results.md,
+  statistics/octrep.json, raw_results/octrep/*, experiments/octrep_driver.sh, experiments/analyze_octrep.py, decisions/octrep_plan.md (+sha256).
+- Claim 29, October price-guided agents RECOVERED (octrec_recovery.md): serving rule verbatim from the 26 Oct chat; price
+  mapping identified on dev seeds against all 4 October dev numbers (within ~0.1 pt). On October's seeds 1300–1319 (Mac):
+  99.12% [99.04, 99.19] of central, +2.0% lost riders, 34% calls, +$17,919 vs reactive; all 4 Fix 1 bars PASS
+  (October: 99.13%, +2.0%, +$17,925). Reproduction on used seeds. Files: policies/policies_oct.py, experiments/run_oct.py,
+  configs/octrec/*, raw_results/octrec/* (dev), raw_results/octrec_test/* + statistics/octrec_test.json (Mac), decisions/octrec_plan.md (+sha256).
+- Claim 30, recovered October price-guided agents CONFIRMED on fresh seeds 1900–1919 (Mac, preregistered decisions/octfresh_plan.md):
+  99.10% [99.05, 99.15] of central profit, +2.3% [+1.8, +2.8] lost riders, 34% calls, +$17,798 vs reactive; all 4 Fix 1 bars PASS.
+  Supersedes the rebuilt agents (claims 19–20, 98.7%) as the price-guided result. Files: raw_results/octfresh/*,
+  statistics/octfresh.json, experiments/octfresh_driver.sh, experiments/analyze_octfresh.py, decisions/octfresh_plan.md (+sha256).
