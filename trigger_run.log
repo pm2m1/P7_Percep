@@ -1,0 +1,54 @@
+frozen files: all hashes match
+machine: macOS-26.6-arm64-arm-64bit arm64 arm python 3.11.16 jobs auto | jobs 5
+== phase 1: central planner + event-triggered hybrid ==
+done 40 episodes 126 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_stationary_tmp.csv
+04:57 done tr stationary
+done 40 episodes 178 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_surge_tmp.csv
+05:00 done tr surge
+done 40 episodes 152 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_collapse_tmp.csv
+05:03 done tr collapse
+done 40 episodes 173 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_drift_tmp.csv
+05:06 done tr drift
+done 40 episodes 205 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_shock_drift_tmp.csv
+05:09 done tr shock_drift
+done 40 episodes 167 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_false_spike_tmp.csv
+05:12 done tr false_spike
+done 40 episodes 234 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_wrong_forecast_tmp.csv
+05:16 done tr wrong_forecast
+done 40 episodes 225 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tr_correlated_tmp.csv
+05:20 done tr correlated
+== timer rate from phase 1 (frozen rule) ==
+ma_event mean call rate over 160 episodes = 0.597 -> configs/trigger/phase2_timer.json
+by regime: {'collapse': 0.742, 'correlated': 0.742, 'drift': 0.629, 'false_spike': 0.226, 'shock_drift': 0.742, 'stationary': 0.207, 'surge': 0.742, 'wrong_forecast': 0.742}
+== phase 2: timer-triggered hybrid at the same call rate ==
+done 20 episodes 80 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_stationary_tmp.csv
+05:21 done tm stationary
+done 20 episodes 79 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_surge_tmp.csv
+05:22 done tm surge
+done 20 episodes 67 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_collapse_tmp.csv
+05:23 done tm collapse
+done 20 episodes 81 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_drift_tmp.csv
+05:25 done tm drift
+done 20 episodes 80 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_shock_drift_tmp.csv
+05:26 done tm shock_drift
+done 20 episodes 81 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_false_spike_tmp.csv
+05:27 done tm false_spike
+done 20 episodes 82 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_wrong_forecast_tmp.csv
+05:29 done tm wrong_forecast
+done 20 episodes 78 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/trigger/tm_correlated_tmp.csv
+05:30 done tm correlated
+== analysis ==
+machine: macOS-26.6-arm64-arm-64bit arm64 arm python 3.11.16 jobs auto
+call rate: event 0.597, timer 0.580
+EVENT vs TIMER, all regimes:    profit +0.13% [-0.01, +0.28], lost riders -4.8% [-5.7, -4.0]
+               shift regimes:  profit +0.69% [+0.57, +0.81], lost riders -7.5% [-8.3, -6.7]
+               quiet regimes:  profit -1.62% [-1.88, -1.37], lost riders +19.8% [+17.6, +22.1]
+vs central: {"ma_event": {"profit_pct_of_central": 0.990616376363698, "lost_vs_central": 0.02149511344672672}, "ma_timer": {"profit_pct_of_central": 0.9893053033420168, "lost_vs_central": 0.07324572260460616}}
+bars: {
+ "TR-1 event loses fewer riders than timer: lost upper CI < 0": true,
+ "TR-2 event earns more than timer: profit lower CI > 0": false,
+ "TR-3 no significant harm on the other metric": true
+}
+sanity: {'call budget matched (|event - timer| <= 0.02)': True, 'conservation < 1e-6': True, '160 episodes per policy': True} solver failures: {'final_qA': 0, 'ma_event': 0, 'ma_timer': 0}
+VERDICT: TRIGGER EARNS ITS PLACE
+ALLDONE

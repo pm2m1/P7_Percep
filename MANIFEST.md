@@ -55,4 +55,11 @@
   - verbatim ED fails its rebalancing LP on 21% of steps (reported: +25.6%, −47.4%); reactive re-run identical to stored.
   - Files: ed_results.md, statistics/ed.json, raw_results/ed/ed_*, configs/ed/ed.json, experiments/run_ed.py,
     experiments/ed_driver.sh, experiments/analyze_ed.py, decisions/ed_plan.md (+sha256, v1 superseded hash kept).
+- Claim 27, trigger test (Brooklyn, fresh seeds 1800–1819, 480 episodes, run on Parth's Apple Silicon Mac):
+  - event-triggered vs timer at the same call budget (0.597 vs 0.580 calls/step): lost riders −4.8% [−5.7, −4.0],
+    profit +0.13% [−0.01, +0.28]; shift regimes −7.5% / +0.69%; quiet regimes +19.8% / −1.62%. Verdict: TRIGGER EARNS ITS PLACE.
+  - vs central: event 99.06% profit, +2.1% lost riders; timer 98.93%, +7.3%.
+  - Files: trigger_results.md, statistics/trigger.json, raw_results/trigger/*, configs/trigger/*, policies/policies_trigger.py,
+    experiments/run_trigger.py, experiments/trigger_driver.sh, experiments/trigger_make_timer.py, experiments/analyze_trigger.py,
+    tests/test_timer_equivalence.py, decisions/trigger_plan.md (+sha256).
 - Every claim in the submitted abstract (submission/submitted_abstract.pdf) is now backed: see submission/abstract_vs_archive.md.

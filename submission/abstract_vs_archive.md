@@ -9,7 +9,7 @@
 | 7 | 97.5% Bonferroni CIs | −16.8 to −16.1%; +$311 to +$433 | −16.8 to −16.1%; +$311 to +$433 | same |
 | 7 | Sudden surge | lost −19%, profit +1.3% | −18.95%, +1.34% | raw_results/confirm/c_queue_* |
 | 7 | Shenzhen (re-preregistered, IPM solver) | −9.5%, +1.26% | −9.5%, +1.26% | statistics/s3b_results.json |
-| 7 | Event-triggered agents | 60% calls, 99.2%, +1.2% | 60%, 99.2%, +1.2% | statistics/gaps_m1.json |
+| 7 | Event-triggered agents | 60% calls, 99.2%, +1.2% | 60%, 99.2%, +1.2% (Oct, x86). Fresh replication 21 Nov (Mac, seeds 1800–1819): 59.7%, 99.06%, +2.1% | statistics/gaps_m1.json; trigger_results.md |
 | 7 | Fully decentralised learned agents | 0% calls, 97.75%, +23.4% | 0%, 97.75%, +23.4% | gaps_results.md |
 | 7 | Patience: lost-rider cut over 60 → 3.75 min mean | 13–21% | 13.8–21.1% | patience_results.md |
 | 7 | Patience: −0.47% at 3.75 min | −0.47% | −0.47% | same |
@@ -46,6 +46,7 @@ None. The one gap (equal-distribution on fresh seeds) was closed on 20 Nov: see 
 - "Deadline-style patience (3–12 min max wait): 19–23% fewer lost riders, +0.6% to +1.5% profit."
 - "Full system replicates on fresh seeds: −16.9% lost riders, +0.45% profit."
 - "Shenzhen, 20 fresh seeds: −8.6% lost riders, +1.32% profit."
+- "At the same coordination budget (60% of steps), calling the coordinator when a zone detects a shift loses 4.8% fewer riders than a timer, at the same profit."
 - "Beats reactive (+19% profit, −20.5% lost riders) and equal-distribution (+22% profit, −43% lost riders) on 20 fresh seeds."
 
 ## Non-numeric parts of the abstract
