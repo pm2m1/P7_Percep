@@ -1,0 +1,102 @@
+{
+ "argv": [
+  "experiments/run_v3.py",
+  "--policies",
+  "configs/t_baselines.json",
+  "--scenarios",
+  "surge",
+  "--seeds",
+  "20-20",
+  "--out",
+  "raw_results/stage0/stage0_baselines.csv"
+ ],
+ "cfg": {
+  "city": "nyc_brooklyn",
+  "tstep": 3,
+  "tf": 50,
+  "fleet_scale": 1.0,
+  "shock_mag": 1.0,
+  "queue_p": null
+ },
+ "specs": {
+  "ed": {
+   "kind": "ed"
+  },
+  "reactive": {
+   "kind": "reactive",
+   "k": 3
+  },
+  "mpc_point": {
+   "kind": "mpc",
+   "est": "none",
+   "H": 20
+  },
+  "smpc": {
+   "kind": "mpc",
+   "est": "none",
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "cusum_smpc": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "cusum_sw10": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 10
+  },
+  "cusum_sw30": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 30
+  },
+  "cusum_sw60": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 60
+  },
+  "oracle_pf": {
+   "kind": "mpc",
+   "est": "oracle",
+   "H": 20
+  }
+ },
+ "n_episodes": 9,
+ "wall_s": 42.3,
+ "jobs": 2,
+ "code_sha256": {
+  "simulator_patches/bridge.py": "eb70cf75cc9f1498",
+  "policies/mpc_lp_v3.py": "4a4b0a6b2e894c1f",
+  "policies/mpc_lp_queue.py": "8cb939c4f764cb3f",
+  "policies/policies_v3.py": "8f92272e1e037a2c",
+  "policies/policies_v2.py": "5c8d93c8dfe0dff2",
+  "policies/policies.py": "3214ac9096a57664",
+  "detector/detectors.py": "a63509e51487de4d",
+  "experiments/run_v3.py": "529e90790b4f0a45",
+  "experiments/run_v2.py": "43773b90b998e12c"
+ },
+ "policy_file_sha256": "6907f0f2e1b55fd5"
+}

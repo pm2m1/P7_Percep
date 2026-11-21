@@ -1,0 +1,22 @@
+[
+ {
+  "method": "highs-ds",
+  "city": "shenzhen_downtown_west",
+  "zones": 17,
+  "wait_cost": 4.0,
+  "base_lp_s": 0.203,
+  "queue_lp_s": 16.55,
+  "status": 0,
+  "nvars": 83096
+ },
+ {
+  "method": "highs-ipm",
+  "city": "shenzhen_downtown_west",
+  "zones": 17,
+  "wait_cost": 4.0,
+  "base_lp_s": 0.203,
+  "queue_lp_s": 4.64,
+  "status": 0,
+  "nvars": 83096
+ }
+]

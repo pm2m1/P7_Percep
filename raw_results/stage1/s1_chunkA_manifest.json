@@ -1,0 +1,307 @@
+{
+ "argv": [
+  "experiments/run_v3.py",
+  "--policies",
+  "configs/s1_chunkA.json",
+  "--scenarios",
+  "stationary,surge,collapse,drift,shock_drift,false_spike,wrong_forecast,correlated",
+  "--seeds",
+  "20-24",
+  "--out",
+  "raw_results/stage1/s1_chunkA.csv"
+ ],
+ "cfg": {
+  "city": "nyc_brooklyn",
+  "tstep": 3,
+  "tf": 50,
+  "fleet_scale": 1.0,
+  "shock_mag": 1.0,
+  "queue_p": null
+ },
+ "specs": {
+  "ed": {
+   "kind": "ed"
+  },
+  "reactive": {
+   "kind": "reactive",
+   "k": 3
+  },
+  "mpc_point": {
+   "kind": "mpc",
+   "est": "none",
+   "H": 20
+  },
+  "smpc": {
+   "kind": "mpc",
+   "est": "none",
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "cusum_smpc": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "cusum_sw10": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 10
+  },
+  "cusum_sw30": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 30
+  },
+  "cusum_sw60": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "service_bonus": 60
+  },
+  "oracle_pf": {
+   "kind": "mpc",
+   "est": "oracle",
+   "H": 20
+  },
+  "i1_hard_rho1": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "hard",
+   "floor_rho": 1.0
+  },
+  "i1_hard_rho09": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "hard",
+   "floor_rho": 0.9
+  },
+  "i1_soft_lam10": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "soft",
+   "floor_rho": 1.0,
+   "floor_lam": 10.0
+  },
+  "i1_soft_lam30": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "soft",
+   "floor_rho": 1.0,
+   "floor_lam": 30.0
+  },
+  "i1_lexi_eps0": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.0
+  },
+  "i1_lexi_eps02": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.02
+  },
+  "i1_hard_rho1_sw30": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "hard",
+   "floor_rho": 1.0,
+   "service_bonus": 30
+  },
+  "i2_H10": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 10,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "i2_H15": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 15,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "i2_H30": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 30,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "i2_travel": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "horizon_rule": "travel",
+   "h_alpha": 0.9,
+   "h_min": 6,
+   "h_max": 30
+  },
+  "i2_H10_dualterm": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 10,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "terminal_mode": "dual_ref",
+   "ref_H": 30,
+   "ref_every": 5
+  },
+  "i2_H15_dualterm": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 15,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "terminal_mode": "dual_ref",
+   "ref_H": 30,
+   "ref_every": 5
+  },
+  "i3_random_S10": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 10,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "i3_lhs_S5": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "scen_mode": "lhs"
+  },
+  "i3_kmeans_S5": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "scen_mode": "kmeans",
+   "n_cand": 25
+  },
+  "i3_critical_S5": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "scen_mode": "critical",
+   "n_cand": 25
+  },
+  "i3_random_S3": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 3,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "i3_critical_S3": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 3,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "scen_mode": "critical",
+   "n_cand": 25
+  }
+ },
+ "n_episodes": 1120,
+ "wall_s": 6551.9,
+ "jobs": 2,
+ "code_sha256": {
+  "simulator_patches/bridge.py": "eb70cf75cc9f1498",
+  "policies/mpc_lp_v3.py": "4a4b0a6b2e894c1f",
+  "policies/mpc_lp_queue.py": "8cb939c4f764cb3f",
+  "policies/policies_v3.py": "e9c75e193f946b6b",
+  "policies/policies_v2.py": "5c8d93c8dfe0dff2",
+  "policies/policies.py": "3214ac9096a57664",
+  "detector/detectors.py": "a63509e51487de4d",
+  "experiments/run_v3.py": "529e90790b4f0a45",
+  "experiments/run_v2.py": "43773b90b998e12c"
+ },
+ "policy_file_sha256": "fd6fcca747fe1819"
+}

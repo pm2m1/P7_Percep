@@ -1,0 +1,9 @@
+done 10 episodes 47 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_stationary_tmp.csv
+done 10 episodes 45 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_surge_tmp.csv
+done 10 episodes 40 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_collapse_tmp.csv
+done 10 episodes 49 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_drift_tmp.csv
+done 10 episodes 49 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_shock_drift_tmp.csv
+done 10 episodes 47 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_false_spike_tmp.csv
+done 10 episodes 46 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_wrong_forecast_tmp.csv
+done 10 episodes 44 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s5_correlated_tmp.csv
+DONE s5

@@ -1,0 +1,38 @@
+[
+ {
+  "city": "nyc_brooklyn",
+  "zones": 14,
+  "wait_cost": 0.0,
+  "base_lp_s": 0.193,
+  "queue_lp_s": 0.79,
+  "status": 0,
+  "nvars": 56378
+ },
+ {
+  "city": "nyc_brooklyn",
+  "zones": 14,
+  "wait_cost": 4.0,
+  "base_lp_s": 0.193,
+  "queue_lp_s": 0.68,
+  "status": 0,
+  "nvars": 56378
+ },
+ {
+  "city": "shenzhen_downtown_west",
+  "zones": 17,
+  "wait_cost": 0.0,
+  "base_lp_s": 0.192,
+  "queue_lp_s": 10.76,
+  "status": 0,
+  "nvars": 83096
+ },
+ {
+  "city": "shenzhen_downtown_west",
+  "zones": 17,
+  "wait_cost": 4.0,
+  "base_lp_s": 0.192,
+  "queue_lp_s": 17.51,
+  "status": 0,
+  "nvars": 83096
+ }
+]

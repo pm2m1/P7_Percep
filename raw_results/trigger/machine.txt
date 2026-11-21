@@ -1,0 +1,1 @@
+macOS-26.6-arm64-arm-64bit arm64 arm python 3.11.16 jobs auto

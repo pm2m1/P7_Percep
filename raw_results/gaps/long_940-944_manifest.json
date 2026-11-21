@@ -1,0 +1,87 @@
+{
+ "argv": [
+  "experiments/run_v4.py",
+  "--policies",
+  "configs/gaps_v5.json",
+  "--scenarios",
+  "long_mixed",
+  "--seeds",
+  "940-944",
+  "--queue-p",
+  "0.3",
+  "--city",
+  "nyc_brooklyn_long12h",
+  "--tf",
+  "240",
+  "--out",
+  "raw_results/gaps/long_940-944.csv",
+  "--jobs",
+  "2"
+ ],
+ "cfg": {
+  "city": "nyc_brooklyn_long12h",
+  "tstep": 3,
+  "tf": 240,
+  "fleet_scale": 1.0,
+  "shock_mag": 1.0,
+  "queue_p": 0.3,
+  "balk_kappa": 0.0
+ },
+ "specs": {
+  "cusum_smpc": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed"
+  },
+  "reactive": {
+   "kind": "reactive_fluid",
+   "k": 3
+  },
+  "q2": {
+   "kind": "q2",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "p_plan": 0.3,
+   "wait_cost": 4.0
+  },
+  "final_qA": {
+   "kind": "lbl",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "p_plan": 0.3,
+   "wait_cost": 4.0,
+   "prior": 0.5,
+   "mode": "mean"
+  }
+ },
+ "n_episodes": 20,
+ "wall_s": 2839.6,
+ "jobs": 2,
+ "code_sha256": {
+  "simulator_patches/bridge.py": "eb70cf75cc9f1498",
+  "policies/mpc_lp_v3.py": "4a4b0a6b2e894c1f",
+  "policies/mpc_lp_queue.py": "8cb939c4f764cb3f",
+  "policies/policies_v3.py": "2e75bd51432587e0",
+  "policies/policies_v4.py": "ed268166fc8f090e",
+  "policies/mpc_lp_queue_v2.py": "ec55b37fd1f9e7ec",
+  "experiments/run_v4.py": "2900db6803f01390",
+  "policies/policies_v2.py": "5c8d93c8dfe0dff2",
+  "policies/policies.py": "3214ac9096a57664",
+  "detector/detectors.py": "a63509e51487de4d",
+  "experiments/run_v3.py": "842c228b5515d22c",
+  "experiments/run_v2.py": "43773b90b998e12c"
+ },
+ "policy_file_sha256": "a1fc80546254bf6e"
+}

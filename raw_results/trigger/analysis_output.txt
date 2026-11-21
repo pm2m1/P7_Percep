@@ -1,0 +1,13 @@
+machine: macOS-26.6-arm64-arm-64bit arm64 arm python 3.11.16 jobs auto
+call rate: event 0.597, timer 0.580
+EVENT vs TIMER, all regimes:    profit +0.13% [-0.01, +0.28], lost riders -4.8% [-5.7, -4.0]
+               shift regimes:  profit +0.69% [+0.57, +0.81], lost riders -7.5% [-8.3, -6.7]
+               quiet regimes:  profit -1.62% [-1.88, -1.37], lost riders +19.8% [+17.6, +22.1]
+vs central: {"ma_event": {"profit_pct_of_central": 0.990616376363698, "lost_vs_central": 0.02149511344672672}, "ma_timer": {"profit_pct_of_central": 0.9893053033420168, "lost_vs_central": 0.07324572260460616}}
+bars: {
+ "TR-1 event loses fewer riders than timer: lost upper CI < 0": true,
+ "TR-2 event earns more than timer: profit lower CI > 0": false,
+ "TR-3 no significant harm on the other metric": true
+}
+sanity: {'call budget matched (|event - timer| <= 0.02)': True, 'conservation < 1e-6': True, '160 episodes per policy': True} solver failures: {'final_qA': 0, 'ma_event': 0, 'ma_timer': 0}
+VERDICT: TRIGGER EARNS ITS PLACE

@@ -1,0 +1,106 @@
+{
+ "argv": [
+  "experiments/run_v3.py",
+  "--policies",
+  "configs/s2_idea1.json:lexi_eps0.0,lexi_eps0.01,lexi_eps0.02,lexi_eps0.05,hard_rho0.8,hard_rho0.9",
+  "--scenarios",
+  "stationary,surge,collapse,drift,shock_drift,false_spike,wrong_forecast,correlated",
+  "--seeds",
+  "30-39",
+  "--out",
+  "raw_results/stage2/s2_idea1_cand.csv",
+  "--jobs",
+  "2"
+ ],
+ "cfg": {
+  "city": "nyc_brooklyn",
+  "tstep": 3,
+  "tf": 50,
+  "fleet_scale": 1.0,
+  "shock_mag": 1.0,
+  "queue_p": null
+ },
+ "specs": {
+  "lexi_eps0.0": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.0
+  },
+  "lexi_eps0.01": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.01
+  },
+  "lexi_eps0.02": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.02
+  },
+  "lexi_eps0.05": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "lexi",
+   "lexi_eps": 0.05
+  },
+  "hard_rho0.8": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "hard",
+   "floor_rho": 0.8
+  },
+  "hard_rho0.9": {
+   "kind": "mpc",
+   "est": "cusum",
+   "cusum_h": 5.0,
+   "H": 20,
+   "S": 5,
+   "sigma": 0.1,
+   "unc": "fixed",
+   "floor": "hard",
+   "floor_rho": 0.9
+  }
+ },
+ "n_episodes": 480,
+ "wall_s": 3182.7,
+ "jobs": 2,
+ "code_sha256": {
+  "simulator_patches/bridge.py": "eb70cf75cc9f1498",
+  "policies/mpc_lp_v3.py": "4a4b0a6b2e894c1f",
+  "policies/mpc_lp_queue.py": "8cb939c4f764cb3f",
+  "policies/policies_v3.py": "2e75bd51432587e0",
+  "policies/policies_v2.py": "5c8d93c8dfe0dff2",
+  "policies/policies.py": "3214ac9096a57664",
+  "detector/detectors.py": "a63509e51487de4d",
+  "experiments/run_v3.py": "842c228b5515d22c",
+  "experiments/run_v2.py": "43773b90b998e12c"
+ },
+ "policy_file_sha256": "d23a652e6a52a44d"
+}

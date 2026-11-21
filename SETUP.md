@@ -56,12 +56,8 @@ python -W ignore experiments/run_v8.py --city shenzhen_downtown_west --policies 
 Write your own runs to a new folder such as `my_runs/`, never into `raw_results/`.
 
 ## Raw data
-`raw_results/` (140 MB of stored episodes) is not in Git. Get it from the GitHub Release `data-2026-11-20`
-(or the team's shared .tar) and extract it into the repo root:
-```bash
-tar -xzf perceptron_p7_FINAL_2026-11-20.tar.gz ./raw_results
-```
-The analysis scripts (`experiments/analyze_*.py`) need it; the setup check does not.
+`raw_results/` (about 160 MB, every stored episode) is in Git since 21 Nov 2026, so a clone has everything.
+The analysis scripts (`experiments/analyze_*.py`) read it. Write your own runs to a new folder such as `my_runs/`.
 
 ## Rules
 - Work on your own branch and merge through a pull request.

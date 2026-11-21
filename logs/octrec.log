@@ -1,0 +1,243 @@
+done 15 episodes 88 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_stationary_tmp.csv
+done 15 episodes 90 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_surge_tmp.csv
+done 15 episodes 79 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_collapse_tmp.csv
+done 15 episodes 88 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_drift_tmp.csv
+done 15 episodes 85 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_shock_drift_tmp.csv
+done 15 episodes 89 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_false_spike_tmp.csv
+done 15 episodes 91 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_wrong_forecast_tmp.csv
+done 15 episodes 86 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s1_correlated_tmp.csv
+DONE s1
+done 30 episodes 272 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_stationary_tmp.csv
+done 30 episodes 272 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_surge_tmp.csv
+done 30 episodes 239 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_collapse_tmp.csv
+done 30 episodes 274 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_drift_tmp.csv
+done 30 episodes 263 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_shock_drift_tmp.csv
+done 30 episodes 280 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_false_spike_tmp.csv
+done 30 episodes 290 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_wrong_forecast_tmp.csv
+done 30 episodes 277 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/octrec/s2_correlated_tmp.csv
+DONE s2
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_max_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_max_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_max_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_max_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 83, in run_episode
+    if pol.joint: pax, reb = pol.plan(env, o)
+                             ^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 76, in plan
+    V, R = october_info(info["car_val"], info["wait_val"], self.vshift, self.rmode, self.rshift, o.arr.dt[o.t] > 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/policies/policies_oct.py", line 48, in october_info
+    agg = {"neg_mean": lambda x: -x.mean(-1), "pos_mean": lambda x: x.mean(-1), "neg_sum": lambda x: -x.sum(-1),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'neg_mean_dt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_oct.py", line 12, in <module>
+    R.main()
+  File "/home/claude/tourn/perceptron_p7_innovation_tournament/experiments/run_v8.py", line 159, in main
+    for i, (r, m) in enumerate(pool.imap_unordered(run_episode, jobs, chunksize=1)):
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+KeyError: 'neg_mean_dt'
+DONE s3
