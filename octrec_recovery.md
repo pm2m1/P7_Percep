@@ -54,3 +54,18 @@ reproduction, not a new confirmation; the fresh-seed test is decisions/octfresh_
 
 **Verdict: confirmed.** The price-guided agents keep 99.1% of central profit on fresh seeds, with the coordinator on 34% of
 steps. This replaces the rebuilt version (98.7%) as the price-guided result to quote.
+
+## Shenzhen (fresh seeds 2000–2019, Parth's Mac, 24 Nov 2026; preregistered decisions/szpso_plan.md, plan pushed before the run)
+
+| | Recovered October agents on Shenzhen | Rebuilt agents on Shenzhen (shenzhen_results.md) |
+|---|---|---|
+| Profit vs central | **98.18% [98.13, 98.23]** | 97.75% |
+| Lost riders vs central | **−7.7% [−8.9, −6.5]** (fewer than central) | −8.2% |
+| Coordinator calls | 34% | 34% |
+| vs reactive | +$18,684 per episode | |
+| Bars | calls PASS, **profit (≥ −1%) FAIL**, lost riders PASS, vs reactive PASS | SZ-2 FAIL |
+
+**Verdict: the 99.1% does NOT carry over to Shenzhen.** The recovered agents keep 98.2% of central profit there (better
+than the rebuilt 97.75%, but below the 99% bar) while losing 7.7% FEWER riders than the central planner. On Shenzhen the
+zones serve more riders than the planner would, at a ~1.8% profit cost. Honest line: "99.1% in Brooklyn; 98.2% in
+Shenzhen, where the agents also lose 8% fewer riders than central."

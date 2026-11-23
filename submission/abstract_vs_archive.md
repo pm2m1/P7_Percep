@@ -20,7 +20,7 @@
 | 6 | Stale service, not stale repositioning, causes most multi-agent loss | claim | stale greedy +14.7% vs price-guided +2.2% lost riders | fix1r_results.md |
 | 8 | LP p95 ≈ 3 s vs 180 s step | ≈ 3 s | ≈ 3 s (Brooklyn) | raw_results/latency, Fig D |
 | fig | 14 zones / 1,498 vehicles; 17 zones / 1,819 vehicles | | same | final_report.md |
-| 8 | Milestone 20 Nov: price-guided agents on Shenzhen | promised | done: 34% calls, 97.8% of central profit | shenzhen_results.md |
+| 8 | Milestone 20 Nov: price-guided agents on Shenzhen | promised | done: rebuilt 97.75%; recovered (the 99.1% agents) 98.18%, −7.7% lost riders; profit bar fails both times | shenzhen_results.md; octrec_recovery.md |
 | 8 | Milestone 1 Dec: Shenzhen re-run on full system | promised | done early: −8.6%, +1.32% | shenzhen_results.md |
 | 4 | Planner beats equal-distribution on 20 fresh seeds | claim | +22.3% profit, −43.4% lost riders (all 3 bars PASS) | ed_results.md (claim 26) |
 
@@ -42,7 +42,7 @@
 None. The one gap (equal-distribution on fresh seeds) was closed on 20 Nov: see ed_results.md.
 
 ## Lines to use from now on
-- "Price-guided agents keep 99.1% of central profit with the coordinator on 34% of steps (fresh seeds, all pass bars met)." (Shenzhen 97.8% used the rebuilt agents; the recovered agents are not yet tested on Shenzhen.)
+- "Price-guided agents keep 99.1% of central profit with the coordinator on 34% of steps (fresh seeds, all pass bars met)." Shenzhen (recovered agents, fresh seeds 2000–2019): 98.2% of central profit, fails the 99% bar, but 7.7% FEWER lost riders than central. Say "99.1% in Brooklyn, 98.2% in Shenzhen".
 - "Deadline-style patience (3–12 min max wait): 19–23% fewer lost riders, +0.6% to +1.5% profit."
 - "Full system replicates on fresh seeds: −16.9% lost riders, +0.45% profit."
 - "Shenzhen, 20 fresh seeds: −8.6% lost riders, +1.32% profit."

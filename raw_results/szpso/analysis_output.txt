@@ -1,0 +1,29 @@
+{
+ "n_episodes": 480,
+ "means": {
+  "final_qA": {
+   "profit": 165164.18606294825,
+   "lost": 776.3994643537926,
+   "calls": 0.0
+  },
+  "psm_K3": {
+   "profit": 162158.9668095925,
+   "lost": 716.5800891240752,
+   "calls": 0.34
+  },
+  "reactive": {
+   "profit": 143474.94739708555,
+   "lost": 1361.7237454047852,
+   "calls": null
+  }
+ }
+}
+psm_K3           profit -1.82% [-1.87,-1.77]  lost -7.7% [-8.9,-6.5]
+reactive         profit -13.13% [-13.43,-12.84]  lost +75.4% [+71.5,+79.2]
+{'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': False, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True} FAIL
+
+=== Recovered October agents on SHENZHEN, fresh seeds 2000-2019 ===
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16
+  price-guided keeps 98.18% of central [98.13, 98.23]; lost riders -7.7% [-8.9, -6.5]; calls 0.34
+  vs reactive: 18684 per episode
+VERDICT: NOT ALL BARS PASS {'F1-1 calls <= 50%': True, 'F1-2 profit lower CI >= -1% of central': False, 'F1-3 lost riders upper CI <= +3% of central': True, 'F1-4 profit vs reactive lower CI > 0': True}

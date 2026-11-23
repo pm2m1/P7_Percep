@@ -76,3 +76,6 @@
   99.10% [99.05, 99.15] of central profit, +2.3% [+1.8, +2.8] lost riders, 34% calls, +$17,798 vs reactive; all 4 Fix 1 bars PASS.
   Supersedes the rebuilt agents (claims 19–20, 98.7%) as the price-guided result. Files: raw_results/octfresh/*,
   statistics/octfresh.json, experiments/octfresh_driver.sh, experiments/analyze_octfresh.py, decisions/octfresh_plan.md (+sha256).
+- Claim 31, recovered October price-guided agents on SHENZHEN (fresh seeds 2000–2019, Mac, preregistered decisions/szpso_plan.md,
+  plan pushed before running): 98.18% [98.13, 98.23] of central profit (profit bar FAIL), −7.7% [−8.9, −6.5] lost riders vs central,
+  34% calls, +$18,684 vs reactive. Files: raw_results/szpso/*, statistics/szpso.json, configs/shenzhen/sz_pso.json.
