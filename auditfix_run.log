@@ -1,0 +1,48 @@
+frozen files: all hashes match
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16 | jobs 5
+50/120 episodes 195s
+100/120 episodes 381s
+done 120 episodes 467 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_stationary_tmp.csv
+03:33 done stationary
+50/120 episodes 196s
+100/120 episodes 377s
+done 120 episodes 446 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_surge_tmp.csv
+03:41 done surge
+50/120 episodes 140s
+100/120 episodes 271s
+done 120 episodes 332 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_collapse_tmp.csv
+03:46 done collapse
+50/120 episodes 150s
+100/120 episodes 298s
+done 120 episodes 365 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_drift_tmp.csv
+03:52 done drift
+50/120 episodes 152s
+100/120 episodes 302s
+done 120 episodes 371 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_shock_drift_tmp.csv
+03:58 done shock_drift
+50/120 episodes 159s
+100/120 episodes 304s
+done 120 episodes 371 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_false_spike_tmp.csv
+04:05 done false_spike
+50/120 episodes 148s
+100/120 episodes 296s
+done 120 episodes 369 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_wrong_forecast_tmp.csv
+04:11 done wrong_forecast
+50/120 episodes 153s
+100/120 episodes 295s
+done 120 episodes 361 s -> /Users/kiyo/Downloads/P7_Perceptron/raw_results/auditfix/af_correlated_tmp.csv
+04:17 done correlated
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16 | solver failures: {'diag_pax_fresh_K5': 0, 'diag_reb_fresh_K5': 0, 'final_qA': 0, 'q_cusum_smpc': 0, 'reactive': 0, 'stale_K5': 0} | conservation 4.462208380573429e-12
+
+=== A. Plain look-ahead (strong baseline) vs reactive, fresh seeds 2100-2119 ===
+  surge        lost riders +10.1% [+8.9, +11.3], profit +19.7% [+19.1, +20.3] -> CONFIRMED that look-ahead alone loses MORE riders
+  shock_drift  lost riders +14.1% [+12.6, +15.6], profit +16.4% [+15.7, +17.1] -> CONFIRMED that look-ahead alone loses MORE riders
+  share of our planner's gain over reactive already given by plain look-ahead (8 regimes): profit 98% [98, 98], lost riders 17% [12, 21]
+
+=== B. Stale service vs stale repositioning (coordinator every 5 steps), vs central ===
+  stale_K5             profit 98.29% of central, lost riders +17.7%, lost-rider gap closed 0%
+  diag_pax_fresh_K5    profit 99.48% of central, lost riders +3.6%, lost-rider gap closed 80%
+  diag_reb_fresh_K5    profit 98.78% of central, lost riders +13.7%, lost-rider gap closed 22%
+  VERDICT B: CONFIRMED: stale service causes most of the loss
+ALLDONE-ANALYSIS
+ALLDONE

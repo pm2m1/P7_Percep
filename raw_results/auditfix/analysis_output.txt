@@ -1,0 +1,13 @@
+machine: macOS-26.6-arm64-arm-64bit arm64 python 3.11.16 | solver failures: {'diag_pax_fresh_K5': 0, 'diag_reb_fresh_K5': 0, 'final_qA': 0, 'q_cusum_smpc': 0, 'reactive': 0, 'stale_K5': 0} | conservation 4.462208380573429e-12
+
+=== A. Plain look-ahead (strong baseline) vs reactive, fresh seeds 2100-2119 ===
+  surge        lost riders +10.1% [+8.9, +11.3], profit +19.7% [+19.1, +20.3] -> CONFIRMED that look-ahead alone loses MORE riders
+  shock_drift  lost riders +14.1% [+12.6, +15.6], profit +16.4% [+15.7, +17.1] -> CONFIRMED that look-ahead alone loses MORE riders
+  share of our planner's gain over reactive already given by plain look-ahead (8 regimes): profit 98% [98, 98], lost riders 17% [12, 21]
+
+=== B. Stale service vs stale repositioning (coordinator every 5 steps), vs central ===
+  stale_K5             profit 98.29% of central, lost riders +17.7%, lost-rider gap closed 0%
+  diag_pax_fresh_K5    profit 99.48% of central, lost riders +3.6%, lost-rider gap closed 80%
+  diag_reb_fresh_K5    profit 98.78% of central, lost riders +13.7%, lost-rider gap closed 22%
+  VERDICT B: CONFIRMED: stale service causes most of the loss
+ALLDONE-ANALYSIS
