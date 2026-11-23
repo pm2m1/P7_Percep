@@ -1,0 +1,12 @@
+done 15 episodes 338 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_stationary_tmp.csv
+done 15 episodes 305 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_surge_tmp.csv
+done 15 episodes 260 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_collapse_tmp.csv
+done 15 episodes 310 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_drift_tmp.csv
+done 15 episodes 299 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_shock_drift_tmp.csv
+done 15 episodes 307 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_false_spike_tmp.csv
+done 15 episodes 304 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_wrong_forecast_tmp.csv
+done 15 episodes 288 s -> /home/claude/tourn/perceptron_p7_innovation_tournament/raw_results/auditdev/ad_correlated_tmp.csv
+diag_pax_fresh_K5 99.4 3.5
+diag_reb_fresh_K5 98.7 13.7
+stale_K5 98.16 17.6
+October dev: stale K5 98.2/+17.6, pax_fresh 99.4/+3.5, reb_fresh 98.7/+13.7
