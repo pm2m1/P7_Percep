@@ -79,3 +79,8 @@
 - Claim 31, recovered October price-guided agents on SHENZHEN (fresh seeds 2000–2019, Mac, preregistered decisions/szpso_plan.md,
   plan pushed before running): 98.18% [98.13, 98.23] of central profit (profit bar FAIL), −7.7% [−8.9, −6.5] lost riders vs central,
   34% calls, +$18,684 vs reactive. Files: raw_results/szpso/*, statistics/szpso.json, configs/shenzhen/sz_pso.json.
+- Claim 32, audit fixes (auditfix_results.md; fresh seeds 2100–2119, Mac, preregistered decisions/auditfix_plan.md, plan pushed
+  before running). A: plain look-ahead loses MORE riders than reactive (surge +10.1% [+8.9, +11.3]; shock_drift +14.1%
+  [+12.6, +15.6]); it gives 98% of our profit gain but only 17% [12, 21] of our lost-rider gain. B: stale-service diagnostic
+  CONFIRMED: fresh service 99.48% / +3.6% (closes 80% of lost-rider gap), fresh repositioning 98.78% / +13.7% (22%), stale
+  98.29% / +17.7%. Files: raw_results/auditfix/*, statistics/auditfix.json, policies/policies_diag.py, experiments/analyze_auditfix.py.

@@ -17,7 +17,7 @@
 | 5 | 12-hour day: lost riders, profit | −15.7%, +0.33% | −15.7%, +0.33% | gaps_results.md |
 | 5 | 12-hour day: failed block | −$824 | −$824 | same |
 | 3/7 | Price-guided coordinator calls | 34% | 34% | fix1r_results.md |
-| 6 | Stale service, not stale repositioning, causes most multi-agent loss | claim | stale greedy +14.7% vs price-guided +2.2% lost riders | fix1r_results.md |
+| 6 | Stale service, not stale repositioning, causes most multi-agent loss | claim | Direct diagnostic re-run on fresh seeds 24 Nov: fresh service closes 80% of the lost-rider gap, fresh repositioning 22% (CONFIRMED) | auditfix_results.md (claim 32) |
 | 8 | LP p95 ≈ 3 s vs 180 s step | ≈ 3 s | ≈ 3 s (Brooklyn) | raw_results/latency, Fig D |
 | fig | 14 zones / 1,498 vehicles; 17 zones / 1,819 vehicles | | same | final_report.md |
 | 8 | Milestone 20 Nov: price-guided agents on Shenzhen | promised | done: rebuilt 97.75%; recovered (the 99.1% agents) 98.18%, −7.7% lost riders; profit bar fails both times | shenzhen_results.md; octrec_recovery.md |
@@ -37,11 +37,15 @@
 | 4 | MVP surge vs reactive | +21% profit, −11% lost | +22.0%, −11.4% | No |
 | 4 | MVP 8 regimes | +18% ($124,296 vs $105,288), −19% | +19% ($125,029 vs $105,031), −20.5% on fresh seeds; on the ORIGINAL seeds 1300–1319: $124,306 vs $105,291 (octrep_results.md) | No: reproduced to within $10 |
 
+| 4 | "Most of this gain is look-ahead MPC itself" | claim | Profit: 98% of the gain (holds). Lost riders: only 17%; plain look-ahead loses +10.1% MORE riders than reactive in a surge (fresh seeds 2100–2119) | auditfix_results.md (claim 32). Say "most of the profit gain" |
+
 ## ❌ NOT BACKED as written
 
 None. The one gap (equal-distribution on fresh seeds) was closed on 20 Nov: see ed_results.md.
 
 ## Lines to use from now on
+- "Look-ahead MPC gives 98% of the profit gain but alone loses 10% more riders than reactive in a surge; our queue model delivers 83% of the lost-rider gain."
+- "Refreshing only service closes 80% of the multi-agent lost-rider gap; refreshing only repositioning closes 22%."
 - "Price-guided agents keep 99.1% of central profit with the coordinator on 34% of steps (fresh seeds, all pass bars met)." Shenzhen (recovered agents, fresh seeds 2000–2019): 98.2% of central profit, fails the 99% bar, but 7.7% FEWER lost riders than central. Say "99.1% in Brooklyn, 98.2% in Shenzhen".
 - "Deadline-style patience (3–12 min max wait): 19–23% fewer lost riders, +0.6% to +1.5% profit."
 - "Full system replicates on fresh seeds: −16.9% lost riders, +0.45% profit."
