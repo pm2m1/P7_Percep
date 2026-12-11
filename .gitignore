@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 third_party/
 env.sh
+demo/data/parts/

@@ -1,6 +1,10 @@
 # P7 Innovation Tournament: final report
 IIT Bombay Techfest 2026 Perceptron, Problem 7. Team: Parth Mishra, Nirdesh Bhandari (NIT Warangal). Report date: 2026-10-20.
 
+> **Status (Dec 2026):** this is the October report of the seven-idea tournament stage. Later work (zone agents,
+> price-guided and event-triggered coordination, audits, Shenzhen) and the current numbers are in `README.md` and
+> `MANIFEST.md` (claims 19–32). Team for the finals: Parth Mishra, Nirdesh Bhandari, Bibek Chaudhary.
+
 ## 1. Answer
 **Only one of the seven ideas survived: QueueAware-MPC (idea 7).** It passed a preregistered, frozen confirmatory test on 50 fresh Brooklyn seeds × 8 demand-shift scenarios. Against a tuned CUSUM stochastic MPC in the same environment:
 - **Abandoned requests:** −16.5% [97.5% CI −16.8, −16.1].

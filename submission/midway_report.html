@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Midway Progress Report</title>
+<style>
+@page { size: A4; margin: 12mm 14mm 11mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.95pt; line-height: 1.3; color: #1a1a1a; margin: 0; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 15pt; font-weight: normal; margin: 0 0 2pt; line-height: 1.15; }
+.by { color: #555; font-size: 8.6pt; margin-bottom: 5pt; }
+.lead { font-size: 9.6pt; margin: 0 0 6pt; padding: 5pt 7pt; background: #f3f1ec; border-left: 3px solid #8a6d3b; }
+h2 { font-family: Georgia, serif; font-size: 10.6pt; font-weight: normal; margin: 8pt 0 3pt; border-bottom: 0.6pt solid #bbb; padding-bottom: 1pt; }
+p { margin: 0 0 4pt; }
+table { width: 100%; border-collapse: collapse; margin: 2pt 0 4pt; font-size: 8.5pt; }
+th, td { text-align: left; vertical-align: top; padding: 2.2pt 4pt; border-bottom: 0.5pt solid #d6d6d6; }
+th { background: #eeece7; font-weight: 600; }
+td.n { white-space: nowrap; }
+ul, ol { margin: 0 0 4pt; padding-left: 13pt; }
+li { margin-bottom: 1.6pt; }
+.foot { color: #666; font-size: 7.6pt; margin-top: 5pt; }
+</style></head><body>
+<h1>Midway Progress Report: Cooperative Zone Agents and Queue-Aware Look-Ahead</h1>
+<div class="by">Theme 4, Problem 7 · Parth Mishra, Nirdesh Bhandari, Bibek Chaudhary · NIT Warangal · 24 Nov 2026</div>
+<p class="lead">We are on plan with no pivot. Every result in our abstract is backed by stored files, and every one whose files we lost has been re-run on fresh, preregistered seeds and holds. Two of the three milestones due by 1 Dec are done; the late 10 Nov dashboard is now part of the live demo, frozen 8 Dec.</p>
+
+<h2>Milestones</h2>
+<table>
+<tr><th style="width:31%">Abstract milestone</th><th style="width:17%">Status</th><th>Result</th></tr>
+<tr><td>10 Nov: live dashboard pipeline</td><td>Late, in progress</td><td>Folded into the demo build; frozen 8 Dec</td></tr>
+<tr><td>20 Nov: price-guided agents on Shenzhen</td><td>Done</td><td>98.2% of central profit (misses our own 99% bar), 7.7% fewer lost riders than central</td></tr>
+<tr><td>1 Dec: Shenzhen re-run on full system</td><td>Done early (20 Nov)</td><td>20 fresh seeds: lost riders −8.6%, profit +1.32% vs the strong baseline</td></tr>
+<tr><td>8 Dec: two-city demo frozen</td><td>In progress</td><td>Live Brooklyn + Shenzhen simulation with all coordination modes</td></tr>
+</table>
+
+<h2>Results re-confirmed on fresh seeds</h2>
+<p>After losing part of our October working files, we re-ran every affected abstract result on never-used seeds, with pass bars and analysis code hashed before the first episode. Brooklyn, 20 seeds, vs the strong baseline unless stated; 95% CIs in brackets.</p>
+<table>
+<tr><th style="width:36%">Claim</th><th style="width:26%">Abstract</th><th>Fresh-seed result</th></tr>
+<tr><td>Full system vs strong baseline</td><td>−16.3% lost riders, +0.32% profit</td><td>−16.9% [−17.8, −15.9], +0.45%</td></tr>
+<tr><td>Price-guided agents (34% coordinator calls)</td><td>99.1% of central profit</td><td>99.10% [99.05, 99.15]; all 4 bars pass</td></tr>
+<tr><td>Event-triggered agents</td><td>60% calls, 99.2%</td><td>59.7% calls, 99.06%</td></tr>
+<tr><td>Planner vs rule baselines</td><td>+18% profit, −19% lost riders vs reactive</td><td>+19% / −20.5% vs reactive; +22% / −43% vs equal-distribution</td></tr>
+<tr><td>Stale service, not stale repositioning, causes most multi-agent loss</td><td>claim</td><td>Refreshing only service closes 80% of the lost-rider gap to central; only repositioning, 22%</td></tr>
+</table>
+<p>The 50-seed headline (−16.5% lost riders, +0.30% profit) is unchanged from its stored files.</p>
+
+<h2>New since the abstract</h2>
+<ul>
+<li><b>Detection earns its keep.</b> At the same budget (60% of steps), calling the coordinator when a zone detects a shift loses 4.8% fewer riders than calling it on a timer, at the same profit.</li>
+<li><b>Compute savings measured</b> (listed as unmeasured in the abstract): mean decision time 328 ms with event-triggered agents vs 550 ms central.</li>
+<li><b>Where our gain comes from.</b> Plain look-ahead gives 98% of our profit gain over the reactive rule but only 17% of our lost-rider gain; on its own it loses 10% more riders than reactive in a surge. The queue model delivers the rest.</li>
+<li><b>Reproducible.</b> One setup script rebuilds the environment on a new laptop and re-runs stored episodes to within 1%.</li>
+</ul>
+
+<h2>Corrections to the abstract</h2>
+<ul>
+<li>"Most of this gain is look-ahead MPC itself" holds for profit only, not for lost riders (above).</li>
+<li>The fully decentralised learned agents (+23.4% lost riders vs central) failed our preregistered bar of at most +10%.</li>
+<li>Between coordinator calls, event-triggered zones serve the highest fare first, not first-in-first-out; within one origin–destination pair the oldest riders go first.</li>
+<li>Price-guided agents keep 99.1% of central profit in Brooklyn and 98.2% in Shenzhen.</li>
+</ul>
+
+<h2>Plan to the finals</h2>
+<ol>
+<li><b>By 8 Dec, demo frozen:</b> both cities run live; judges pick a demand shock and watch reactive, central, price-guided and event-triggered control side by side (queues, lost riders, profit, coordinator calls).</li>
+<li><b>By 11 Dec:</b> slides and a written comparison with the closest prior work (Li et al. 2025; Hayashi &amp; Sakurama 2023; Gama et al. 2022).</li>
+<li><b>12–14 Dec:</b> two full rehearsals with timed Q&amp;A.</li>
+</ol>
+<p>Open risks, unchanged from the abstract: rider patience is assumed and tested only in simulation, and the 12-hour day is synthetic.</p>
+</body></html>

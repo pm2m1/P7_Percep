@@ -39,3 +39,25 @@ Times are wall-clock with 2 cores and `--jobs 2`.
 ## Integrity
 - `decisions/*.sha256` hold the hashes of the frozen plan, thresholds, preregistration, configs and code, recorded before the corresponding results existed.
 - Every result CSV has a `_manifest.json` with the code SHA-256 prefixes of that run.
+
+## Recompute every statistic from the stored raw results (no simulation needed)
+Each command reads `raw_results/` and rewrites one file in `statistics/`. Checked on 10 Dec 2026 in a fresh clone:
+all 13 recomputed files match the committed ones (largest relative difference ~1e-9, float printing only).
+Needs numpy, scipy and pandas only.
+
+```bash
+python experiments/analyze_confirm.py                                                  # confirm_results.json, confirm_primary.csv
+python experiments/analyze_s3b.py                                                      # s3b_results.json
+python experiments/analyze_auditfix.py                                                 # auditfix.json
+python experiments/analyze_trigger.py                                                  # trigger.json
+python experiments/analyze_octfresh.py                                                 # octfresh.json
+python experiments/analyze_szpso.py                                                    # szpso.json
+python experiments/analyze_shenzhen.py raw_results/shenzhen/sz statistics/shenzhen.json
+python experiments/analyze_patience.py raw_results/patience statistics/patience_sweep.json
+python experiments/analyze_deadline.py raw_results/deadline statistics/deadline.json
+python experiments/analyze_ed.py statistics/ed.json
+python experiments/analyze_gaps.py long                                                # gaps_long.json
+python experiments/analyze_gaps.py m1                                                  # gaps_m1.json
+python experiments/decision_times.py                                                   # decision_times.json
+git diff --stat statistics/                                                            # only float-format noise expected
+```

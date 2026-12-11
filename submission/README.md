@@ -1,6 +1,7 @@
 # Submission folder: what we submitted, and where each number is backed
 
 - `submitted_abstract.pdf`: the Round 1 abstract as submitted (2 pages, "Cooperative Zone Agents and Queue-Aware Look-Ahead under Shifting Demand").
+- `midway_report.pdf` / `.html`: the 1-page midway report (24 Nov 2026).
 - `final_abstract_oct.md`, `abstract_design_prompt.md`, `../decisions/abstract_v2.md`: earlier drafts and the design prompt.
 - `problem_statement.pdf`, `problem_selection_evidence.pdf`, `plan_of_action.pdf`, `prior_art_audit.pdf`: why we chose P7, the plan, the novelty/rules audit.
 
@@ -18,14 +19,14 @@
 | §7 Shenzhen | −9.5%, +1.26% (S3b, n=10) | statistics/s3b_results.json; shenzhen_results.md (claim 25, n=20) | −8.6%, +1.32% |
 | §7 Patience sweep | lost −13 to −21%, profit +1.06% to −0.47%, −0.72% never wait | patience_results.md (claim 23) | −13 to −21%, +1.26% to −0.47%, −0.70% |
 | §7 Deadline patience | lost −20 to −22%, profit +0.9 to +1.3% | deadline_results.md (claim 24) | 3–12 min: −19 to −23%, +0.6 to +1.5% |
-| §7 Price-guided agents | 34% calls, 99.1%, +2.0% lost | fix1r_results.md (claims 19–20) | 34%, **98.7%**, +2.2% |
-| §7 Price-guided, Shenzhen | (milestone 20 Nov) | shenzhen_results.md | 34%, 97.8%, −8.2% lost |
-| §7 Event-triggered | 60% calls, 99.2%, +1.2% | statistics/gaps_m1.json (Oct, stored) | unchanged |
+| §7 Price-guided agents | 34% calls, 99.1%, +2.0% lost | octrec_recovery.md, statistics/octfresh.json (claim 30; supersedes the rebuilt 98.7%, claims 19–20) | 34%, **99.10%**, +2.3%; all bars pass |
+| §7 Price-guided, Shenzhen | (milestone 20 Nov) | statistics/szpso.json (claim 31; supersedes shenzhen_results.md 97.8%) | 34%, **98.2%** (fails ≥ 99%), −7.7% lost |
+| §7 Event-triggered | 60% calls, 99.2%, +1.2% | statistics/gaps_m1.json (Oct, x86); statistics/trigger.json (fresh seeds 1800–1819, Mac) | 59.7%, **99.06%**, +2.1% (fresh) |
 | §7 Decentralised learned | 0% calls, 97.75%, +23.4% | gaps_results.md (claim 18, Oct) | unchanged |
 | §6 "stale service, not stale repositioning" | | fix1r_results.md (claim 20) | stale greedy +14.7% lost vs +2.2% |
 | §8 LP p95 ≈ 3 s | | Fig D, raw_results/latency (claim 12) | Shenzhen p95 4.7 s (smoke test) |
 
-Numbers that got worse when rebuilt, so must be changed in any new text: price-guided 99.1% → 98.7%; deadline lower end −20% → −19% (3-min deadline).
+Numbers that changed when rebuilt: price-guided 99.1% → 98.7% (rebuilt agents), then 99.10% again after the October agents were recovered and confirmed on fresh seeds (claim 30); deadline lower end −20% → −19% (3-min deadline).
 
 ## Decisions log (Nov 2026)
 - 19–20 Nov: 23–27 Oct workspace (Fix 1 / Fix 2 originals) was lost. Decision: rebuild every abstract claim on new,
@@ -35,9 +36,9 @@ Numbers that got worse when rebuilt, so must be changed in any new text: price-g
   (F1-2 and SZ-2 fail the ≥99% profit bar).
 - Shenzhen run covers both the 20 Nov and 1 Dec milestones (four policies on the same episodes).
 - Container restarts (two on 20 Nov): partial regimes deleted and re-run from scratch, logged in logs/CHANGELOG.txt.
-- Finals wording: "price-guided agents keep about 98–99% of central profit", never "≥ 99%".
+- Finals wording (updated 10 Dec): "price-guided agents keep 99.1% of central profit in Brooklyn and 98.2% in Shenzhen".
 - 20 Nov: equal-distribution run added to close the last abstract gap; verbatim RL4AMOD ED fails its LP on 21% of
   queue-environment steps, so a fair floor(acc) version is the primary baseline (decided before any fresh episode).
-- Remaining milestones: midway 1-page report (~1 Dec), demo data-format spec for Bibek, two-city demo frozen 8 Dec.
+- Milestones since: midway report and demo built 24 Nov (`submission/midway_report.pdf`, `demo/`); finals deck in `slides/`.
 
 The full chat history is not in this archive. Every decision that changes a result is in `decisions/` (plans + hashes) and `logs/CHANGELOG.txt`.

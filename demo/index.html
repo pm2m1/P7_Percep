@@ -1,0 +1,573 @@
+<title>Fleet Under Shifting Demand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: control bar on top; two zone maps (A vs B) side by side with their running totals; timeline chart and
+   coordinator-call strip below; end-of-episode table last. Built for a laptop on a projector, stacks on phones. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #14181d; --ink-2: #4a525c; --muted: #7b8490; --line: #dde1e6; --line-2: #eceff2;
+  --accent: #1f6f8b; --accent-ink: #ffffff;
+  --s-final_qA: #2a78d6; --s-pso: #eb6834; --s-ma_event: #1baf7a; --s-q_cusum_smpc: #c98a00; --s-reactive: #e87ba4;
+  --queue: #d24b3a; --queue-soft: rgba(210, 75, 58, .16); --flow: #3c6e91; --alarm: #6250d6; --shock: #b7791f; --idle: #2a5f8a;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111417; --surface: #191d22; --ink: #eef1f4; --ink-2: #b4bcc6; --muted: #86909b; --line: #2c333b; --line-2: #222830;
+  --accent: #4fa3c2; --accent-ink: #0b1216;
+  --s-final_qA: #3987e5; --s-pso: #d95926; --s-ma_event: #199e70; --s-q_cusum_smpc: #c98500; --s-reactive: #d55181;
+  --queue: #ef6a55; --queue-soft: rgba(239, 106, 85, .2); --flow: #7fb2d6; --alarm: #9085e9; --shock: #e0a43c; --idle: #8fc1ea;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111417; --surface: #191d22; --ink: #eef1f4; --ink-2: #b4bcc6; --muted: #86909b; --line: #2c333b; --line-2: #222830;
+  --accent: #4fa3c2; --accent-ink: #0b1216;
+  --s-final_qA: #3987e5; --s-pso: #d95926; --s-ma_event: #199e70; --s-q_cusum_smpc: #c98500; --s-reactive: #d55181;
+  --queue: #ef6a55; --queue-soft: rgba(239, 106, 85, .2); --flow: #7fb2d6; --alarm: #9085e9; --shock: #e0a43c; --idle: #8fc1ea;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--ink); }
+body { font-family: var(--f-body); font-size: 14px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 28px; }
+.wrap { max-width: 1440px; margin: 0 auto; display: grid; gap: 14px; }
+h1 { font-family: var(--f-display); font-weight: 600; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 1rem; margin: 0; }
+.sub { color: var(--ink-2); font-size: .86rem; }
+.mono, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.label { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+button, select { font: inherit; color: var(--ink); }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; }
+.titleblock { display: grid; gap: 2px; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 7px 14px; font-weight: 500; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 10px; color: var(--ink-2); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.regimes { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: .84rem; color: var(--ink-2); }
+.chip[aria-pressed="true"] { border-color: var(--shock); color: var(--ink); background: color-mix(in srgb, var(--shock) 14%, var(--surface)); font-weight: 600; }
+.scenario { display: grid; gap: 10px; padding: 12px 14px; }
+.scenario .desc { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.scenario .desc b { font-family: var(--f-display); font-weight: 600; }
+
+.player { display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; }
+.play { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 1rem; display: grid; place-items: center; }
+.clock { display: grid; line-height: 1.1; min-width: 104px; }
+.clock .num { font-size: 1.35rem; font-weight: 500; }
+.track { position: relative; min-width: 0; }
+.track input { width: 100%; accent-color: var(--accent); }
+.shockmark { position: absolute; top: -12px; font-size: .68rem; color: var(--shock); font-weight: 600; transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+.speed select { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 8px; }
+
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.side { padding: 12px 14px 14px; display: grid; gap: 10px; min-width: 0; }
+.sidehead { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pick { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.pick select { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 8px; font-weight: 600; max-width: 100%; }
+.mode { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; transition: background .2s, color .2s; }
+.mode.call { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mode.local { background: transparent; }
+.mapbox { position: relative; border-radius: 8px; background: var(--bg); border: 1px solid var(--line-2); }
+.mapbox svg { display: block; width: 100%; height: auto; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kpi { display: grid; gap: 1px; padding: 8px 10px; border-radius: 8px; background: var(--bg); min-width: 0; }
+.kpi .v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 1.2rem; font-weight: 500; white-space: nowrap; }
+.kpi .d { font-size: .76rem; color: var(--ink-2); white-space: nowrap; }
+.better { color: var(--s-ma_event); }
+.worse { color: var(--queue); }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.chartpanel, .tablepanel, .calls { padding: 12px 14px 14px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.charthead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chartwrap { position: relative; }
+.chartwrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  font-size: .78rem; box-shadow: 0 4px 16px rgba(0,0,0,.12); min-width: 190px; z-index: 5; }
+.tip .row { display: flex; justify-content: space-between; gap: 12px; }
+.tip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+tr.cur td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.callrow { display: grid; grid-template-columns: 190px 1fr 56px; gap: 10px; align-items: center; }
+.callrow .nm { font-size: .82rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cells { display: grid; gap: 2px; }
+.cells i { height: 16px; border-radius: 2px; background: var(--line-2); }
+.cells i.on { background: var(--accent); }
+.cells i.al { box-shadow: inset 0 -4px 0 var(--alarm); }
+.cells i.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cells i.fut { opacity: .35; }
+.maplegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .78rem; color: var(--ink-2); align-items: center; }
+.maplegend span { display: inline-flex; gap: 6px; align-items: center; }
+.foot { color: var(--muted); font-size: .78rem; display: grid; gap: 3px; }
+.livebar { display: none; gap: 10px; align-items: center; padding: 10px 14px; flex-wrap: wrap; }
+.livebar.on { display: flex; }
+.livebar .status { font-size: .82rem; color: var(--ink-2); }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 7px 14px; font-weight: 600; }
+.btn[disabled] { opacity: .5; cursor: default; }
+@media (max-width: 980px) { .duel, .lower { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .player { grid-template-columns: auto 1fr; }
+  .player .track { grid-column: 1 / -1; }
+  .callrow { grid-template-columns: 1fr 48px; } .callrow .cells { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.pulse { animation: pulse 1.2s ease-out 1; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { from { opacity: 1; stroke-width: 3; } to { opacity: 0; stroke-width: 1; transform: scale(1.8); } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="titleblock">
+      <span class="label">IIT Bombay Techfest × Optiver · Theme 4, Problem 7</span>
+      <h1>A city's fleet when demand suddenly shifts</h1>
+      <span class="sub" id="citysub">Real trip data, RL4AMOD simulator</span>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="City">
+        <button id="c-brooklyn" aria-pressed="true">Brooklyn</button>
+        <button id="c-shenzhen" aria-pressed="false">Shenzhen</button>
+      </div>
+      <button class="iconbtn" id="theme" title="Switch light / dark">Light / dark</button>
+    </div>
+  </header>
+
+  <section class="panel scenario" aria-label="Demand shift">
+    <div class="regimes" id="regimes" role="group" aria-label="Choose a demand shift"></div>
+    <div class="desc"><span class="label">What happens</span><b id="regname"></b><span class="sub" id="regtext"></span></div>
+  </section>
+
+  <section class="panel livebar" id="livebar" aria-label="Live run">
+    <span class="label">Live</span>
+    <span class="status" id="livestatus">Run a brand-new episode on the real simulator, right now.</span>
+    <label class="sub" for="liveseed">Seed</label>
+    <input id="liveseed" type="number" value="4242" min="1" max="999999" style="width:96px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--f-mono)">
+    <button class="btn" id="liverun">Run live</button>
+  </section>
+
+  <section class="panel player" aria-label="Playback">
+    <button class="play" id="play" aria-label="Play">▶</button>
+    <div class="clock"><span class="label">Clock</span><span class="num" id="clock">0 min</span></div>
+    <div class="track"><span class="shockmark" id="shockmark">shift starts</span>
+      <input type="range" id="scrub" min="0" max="49" value="0" aria-label="Time step"></div>
+    <div class="speed"><label class="label" for="speed">Speed</label><br>
+      <select id="speed"><option value="1100">Slow</option><option value="550" selected>Normal</option><option value="250">Fast</option><option value="90">Very fast</option></select></div>
+  </section>
+
+  <section class="duel">
+    <article class="panel side" id="sideA"></article>
+    <article class="panel side" id="sideB"></article>
+  </section>
+
+  <div class="maplegend">
+    <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="var(--queue-soft)" stroke="var(--queue)" stroke-width="1.5"/></svg>Riders waiting (area)</span>
+    <span><svg width="26" height="10"><path d="M2 5 H20" stroke="var(--flow)" stroke-width="3" marker-end="url(#lg-arr)"/><defs><marker id="lg-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--flow)"/></marker></defs></svg>Empty cars sent to another zone</span>
+    <span><b class="num" style="color:var(--idle)">82</b> idle cars in the zone</span>
+    <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--shock)" stroke-width="2" stroke-dasharray="3 2"/></svg>Zone hit by the shift</span>
+    <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--alarm)" stroke-width="2"/></svg>Zone's detector raised an alarm</span>
+    <span class="sub" id="mapnote"></span>
+  </div>
+
+  <section class="lower">
+    <article class="panel chartpanel">
+      <div class="charthead">
+        <h2 id="charttitle">Riders lost so far</h2>
+        <div class="seg" role="group" aria-label="Chart measure">
+          <button data-m="lost" aria-pressed="true">Riders lost</button>
+          <button data-m="profit" aria-pressed="false">Profit</button>
+          <button data-m="waiting" aria-pressed="false">Riders waiting</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chartwrap" id="chartwrap"><svg id="chart" viewBox="0 0 760 300" role="img" aria-label="Measure over time for every controller"></svg><div class="tip" id="tip" hidden></div></div>
+    </article>
+    <article class="panel calls">
+      <h2>When the zones called the coordinator</h2>
+      <span class="sub">Each cell is one 3-minute step. Filled: the coordinator planned this step. Purple underline: a zone's detector raised an alarm.</span>
+      <div id="callrows" style="display:grid;gap:8px"></div>
+    </article>
+  </section>
+
+  <section class="panel tablepanel">
+    <div class="charthead"><h2 id="tabletitle">End of episode</h2><span class="sub" id="tablesub"></span></div>
+    <div class="tablewrap"><table id="results"></table></div>
+  </section>
+
+  <footer class="foot">
+    <span id="footseed"></span>
+    <span>One recorded episode per shift, run on the real simulator with our frozen experiment settings. Our reported results are averages over 20–50 seeds on fresh, preregistered seeds; a single episode can differ.</span>
+    <span>* Decision time per 3-minute step, measured on the machine that recorded the episodes (it depends on the computer and on what else it is running).</span>
+    <span>Space: play / pause · ← →: step · 1–8: choose a shift</span>
+  </footer>
+</div>
+
+<script>
+const DESC = {
+  final_qA: "Coordinator plans every step",
+  pso: "Coordinator every 3rd step; zones serve by price signals",
+  ma_event: "Zones act alone; call the coordinator on an alarm or every 5 steps",
+  q_cusum_smpc: "Same look-ahead, no model of the rider queue",
+  reactive: "Moves cars by the last 9 minutes of demand",
+};
+const REG_NAMES = { stationary: "No shift", surge: "Sudden surge", collapse: "Demand collapse", drift: "Slow drift",
+  shock_drift: "Shock + drift", false_spike: "False spike", wrong_forecast: "Wrong forecast", correlated: "Citywide rise" };
+const S = { city: "brooklyn", data: {}, reg: "surge", t: 0, playing: false, timer: null, A: "reactive", B: "final_qA", metric: "lost", live: null };
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 0) => x.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const money = x => (x < 0 ? "−$" : "$") + fmt(Math.abs(x));
+const col = p => `var(--s-${p})`;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+async function loadCity(city) {
+  if (!S.data[city]) {
+    const r = await fetch(`data/${city}.json`);
+    if (!r.ok) throw new Error(`data/${city}.json not found: run demo/precompute.py --city ${city}`);
+    S.data[city] = await r.json();
+  }
+  return S.data[city];
+}
+const D = () => S.data[S.city];
+const R = () => (S.live && S.live.city === S.city && S.reg === "__live") ? S.live.regime : D().regimes[S.reg];
+const policies = () => D().order.filter(p => R().policies[p]);
+const nsteps = () => Math.max(...policies().map(p => R().policies[p].steps.length));
+const frame = (p, t) => { const st = R().policies[p]?.steps; return st ? st[Math.min(t, st.length - 1)] : null; };
+
+/* ---------- regime chips ---------- */
+function buildRegimes() {
+  const box = $("regimes"); box.innerHTML = "";
+  Object.keys(D().regimes).forEach((k, i) => {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = `${i + 1} · ${REG_NAMES[k] || k}`;
+    b.setAttribute("aria-pressed", k === S.reg); b.onclick = () => setRegime(k); box.appendChild(b);
+  });
+  if (S.live && S.live.city === S.city) {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = "Live run";
+    b.setAttribute("aria-pressed", S.reg === "__live"); b.onclick = () => setRegime("__live"); box.appendChild(b);
+  }
+}
+function setRegime(k) {
+  S.reg = k; stop(); S.t = 0; buildRegimes(); buildSides(); render();
+}
+
+/* ---------- side panels (map + KPIs) ---------- */
+function buildSides() {
+  for (const side of ["A", "B"]) {
+    const box = $("side" + side); const cur = S[side];
+    const opts = policies().map(p => `<option value="${p}" ${p === cur ? "selected" : ""}>${D().labels[p]}</option>`).join("");
+    box.innerHTML = `
+      <div class="sidehead">
+        <div class="pick"><span class="swatch" style="background:${col(cur)}"></span>
+          <label class="label" for="pick${side}" style="position:absolute;left:-9999px">Controller ${side}</label>
+          <select id="pick${side}">${opts}</select></div>
+        <span class="mode" id="mode${side}"></span>
+      </div>
+      <span class="sub" style="margin-top:-6px">${DESC[cur] || ""}</span>
+      <div class="mapbox"><svg id="map${side}" viewBox="0 0 520 330" role="img" aria-label="Zone map for ${D().labels[cur]}"></svg></div>
+      <div class="kpis">
+        <div class="kpi"><span class="label">Profit so far</span><span class="v" id="kp${side}"></span><span class="d" id="kpd${side}"></span></div>
+        <div class="kpi"><span class="label">Riders lost</span><span class="v" id="kl${side}"></span><span class="d" id="kld${side}"></span></div>
+        <div class="kpi"><span class="label">Waiting now</span><span class="v" id="kw${side}"></span><span class="d" id="kwd${side}"></span></div>
+        <div class="kpi"><span class="label">Coordinator calls</span><span class="v" id="kc${side}"></span><span class="d" id="kcd${side}"></span></div>
+      </div>`;
+    $("pick" + side).onchange = e => { S[side] = e.target.value; buildSides(); render(); };
+    drawMapBase(side);
+  }
+}
+
+const GEOM = {};
+function mapGeom() {
+  // Travel-time positions, then nudged apart so no two zone circles overlap (keeps the travel-time layout's shape).
+  if (GEOM[S.city]) return GEOM[S.city];
+  const lay = D().layout, W = 520, H = 330, pad = 34, ds = lay.demand_share, dmax = Math.max(...ds);
+  const xy = lay.xy.map(([x, y]) => [pad + x * (W - 2 * pad), pad + y * (H - 2 * pad)]);
+  const rr = ds.map(d => 9 + 13 * Math.sqrt(d / dmax) + 9);
+  for (let it = 0; it < 200; it++) {
+    let moved = false;
+    for (let i = 0; i < xy.length; i++) for (let j = i + 1; j < xy.length; j++) {
+      const dx = xy[j][0] - xy[i][0], dy = xy[j][1] - xy[i][1], dd = Math.hypot(dx, dy) || 0.01, need = rr[i] + rr[j];
+      if (dd < need) { const push = (need - dd) / 2, ux = dx / dd, uy = dy / dd;
+        xy[i][0] -= ux * push; xy[i][1] -= uy * push; xy[j][0] += ux * push; xy[j][1] += uy * push; moved = true; }
+    }
+    for (const q of xy) { q[0] = Math.min(W - pad, Math.max(pad, q[0])); q[1] = Math.min(H - pad + 4, Math.max(pad - 4, q[1])); }
+    if (!moved) break;
+  }
+  return (GEOM[S.city] = { xy, lay });
+}
+let QMAX = {};
+function queueScale() {
+  const key = S.city + "|" + S.reg; if (QMAX[key]) return QMAX[key];
+  let m = 1; for (const p of policies()) for (const f of R().policies[p].steps) for (const w of f.waiting_z) m = Math.max(m, w);
+  return (QMAX[key] = m);
+}
+function drawMapBase(side) {
+  const svg = $("map" + side); svg.innerHTML = ""; const { xy, lay } = mapGeom();
+  const defs = el("defs", {}, svg);
+  const mk = el("marker", { id: "arr" + side, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 4.5, markerHeight: 4.5, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0 0 L10 5 L0 10z", fill: "var(--flow)" }, mk);
+  const g0 = el("g", {}, svg);
+  for (const [i, j] of lay.edges) el("line", { x1: xy[i][0], y1: xy[i][1], x2: xy[j][0], y2: xy[j][1], stroke: "var(--line)", "stroke-width": 1 }, g0);
+  el("g", { id: `flows${side}` }, svg);
+  const gz = el("g", { id: `zones${side}` }, svg);
+  const aff = new Set(R().affected || []);
+  xy.forEach(([x, y], i) => {
+    const r0 = 9 + 13 * Math.sqrt(lay.demand_share[i] / Math.max(...lay.demand_share));
+    const g = el("g", { "data-z": i, "data-r0": r0, "data-y": y }, gz);
+    el("circle", { cx: x, cy: y, r: r0, fill: "var(--surface)", stroke: aff.has(i) && S.reg !== "stationary" ? "var(--shock)" : "var(--muted)",
+      "stroke-width": aff.has(i) && S.reg !== "stationary" ? 2.2 : 1, "stroke-dasharray": aff.has(i) && S.reg !== "stationary" ? "4 3" : "none" }, g);
+    el("circle", { class: "q", cx: x, cy: y, r: 0, fill: "var(--queue-soft)", stroke: "var(--queue)", "stroke-width": 1.4 }, g);
+    el("circle", { class: "al", cx: x, cy: y, r: r0 + 4, fill: "none", stroke: "var(--alarm)", "stroke-width": 2, opacity: 0 }, g);
+    const tq = el("text", { class: "tq", x: x, y: y + 4, "text-anchor": "middle", "font-size": 11, "font-family": "var(--f-mono)", fill: "var(--ink)", "font-weight": 600 }, g);
+    const ti = el("text", { class: "ti", x: x, y: y + r0 + 13, "text-anchor": "middle", "font-size": 10, "font-family": "var(--f-mono)", fill: "var(--idle)" }, g);
+    tq.textContent = ""; ti.textContent = "";
+  });
+}
+function drawMapFrame(side) {
+  const p = S[side]; const f = frame(p, S.t); if (!f) return;
+  const { xy, lay } = mapGeom(); const qmax = queueScale();
+  const gf = $(`flows${side}`); gf.innerHTML = "";
+  const fmax = Math.max(8, ...(f.reb_flows || []).map(x => x[2]));
+  for (const [i, j, v] of (f.reb_flows || []).slice(0, 18)) {
+    if (v < 2) continue;
+    const [x1, y1] = xy[i], [x2, y2] = xy[j]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1; const cx = mx - dy / L * 0.18 * L, cy = my + dx / L * 0.18 * L;
+    const sh = 15; const ex = x2 - (x2 - cx) / Math.hypot(x2 - cx, y2 - cy) * sh, ey = y2 - (y2 - cy) / Math.hypot(x2 - cx, y2 - cy) * sh;
+    const sx = x1 + (cx - x1) / Math.hypot(cx - x1, cy - y1) * sh, sy = y1 + (cy - y1) / Math.hypot(cx - x1, cy - y1) * sh;
+    const path = el("path", { d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}`, fill: "none", stroke: "var(--flow)", "stroke-opacity": .75,
+      "stroke-width": 1 + 5 * Math.sqrt(v / fmax), "marker-end": `url(#arr${side})`, "stroke-linecap": "round" }, gf);
+    const t = el("title", {}, path); t.textContent = `${fmt(v)} empty cars: zone ${i + 1} → zone ${j + 1}`;
+  }
+  const gz = $(`zones${side}`);
+  [...gz.children].forEach((g, i) => {
+    const w = f.waiting_z[i]; const r = 26 * Math.sqrt(w / qmax);
+    g.querySelector(".q").setAttribute("r", r.toFixed(1));
+    g.querySelector(".ti").setAttribute("y", (+g.dataset.y + Math.max(+g.dataset.r0, r) + 13).toFixed(1));
+    g.querySelector(".tq").textContent = w >= 1 ? fmt(w) : "";
+    g.querySelector(".ti").textContent = fmt(f.idle_z[i]);
+    const al = g.querySelector(".al");
+    if ((f.alarms || []).includes(i)) { al.setAttribute("opacity", 1); al.classList.remove("pulse"); void al.getBBox(); al.classList.add("pulse"); }
+    else { al.setAttribute("opacity", 0); al.classList.remove("pulse"); }
+    let tt = g.querySelector("title"); if (!tt) tt = el("title", {}, g);
+    tt.textContent = `Zone ${i + 1}: ${fmt(w)} riders waiting, ${fmt(f.idle_z[i])} idle cars, ${fmt(f.served_z[i])} riders served this step`;
+  });
+}
+function cumAt(p, t, key) { const f = frame(p, t); return f ? f[key] : null; }
+function callsUpTo(p, t) {
+  const st = R().policies[p].steps; let c = 0, n = 0; for (let k = 0; k <= Math.min(t, st.length - 1); k++) { if (st[k].called != null) { c += st[k].called; n++; } }
+  return n ? { c, n } : null;
+}
+function delta(v, ref, lowerBetter, pct = true) {
+  if (ref == null || v == null || ref === 0) return "";
+  const d = pct ? 100 * (v - ref) / Math.abs(ref) : v - ref;
+  const good = lowerBetter ? d < 0 : d > 0; const s = (d >= 0 ? "+" : "−") + fmt(Math.abs(d), pct ? 1 : 0) + (pct ? "%" : "");
+  return `<span class="${Math.abs(d) < (pct ? 0.05 : 0.5) ? "" : good ? "better" : "worse"}">${s}</span>`;
+}
+function renderSide(side) {
+  const p = S[side], o = S[side === "A" ? "B" : "A"], f = frame(p, S.t); if (!f) return;
+  drawMapFrame(side);
+  const fo = frame(o, S.t); const oname = D().labels[o];
+  $("kp" + side).textContent = money(f.cum_profit);
+  $("kpd" + side).innerHTML = fo ? `${delta(f.cum_profit, fo.cum_profit, false)} vs other side` : "";
+  $("kl" + side).textContent = fmt(f.cum_abandoned);
+  $("kld" + side).innerHTML = fo ? `${delta(f.cum_abandoned, fo.cum_abandoned, true)} vs other side` : "";
+  const wsum = f.waiting_z.reduce((a, b) => a + b, 0);
+  $("kw" + side).textContent = fmt(wsum);
+  $("kwd" + side).textContent = `${fmt(f.served_t)} served this step`;
+  const c = callsUpTo(p, S.t);
+  $("kc" + side).textContent = c ? `${fmt(100 * c.c / c.n)}%` : "none";
+  $("kcd" + side).textContent = c ? `${c.c} of ${c.n} steps` : "no coordinator";
+  const m = $("mode" + side);
+  if (f.called == null) { m.className = "mode local"; m.textContent = "Rule, no planner"; }
+  else if (f.called) { m.className = "mode call"; m.textContent = "Coordinator planning"; }
+  else { m.className = "mode local"; m.textContent = "Zones acting alone"; }
+}
+
+/* ---------- chart ---------- */
+const METRICS = {
+  lost: { title: "Riders lost so far", get: f => f.cum_abandoned, fmt: v => fmt(v), unit: "riders" },
+  profit: { title: "Profit so far", get: f => f.cum_profit, fmt: v => money(v), unit: "$" },
+  waiting: { title: "Riders waiting, whole city", get: f => f.waiting_z.reduce((a, b) => a + b, 0), fmt: v => fmt(v), unit: "riders" },
+};
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1; const step0 = span / n; const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => span / s <= n) || 10 * mag;
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step; const out = []; for (let v = a; v <= b + 1e-9; v += step) out.push(v); return out;
+}
+function renderChart() {
+  const svg = $("chart"); svg.innerHTML = ""; const M = METRICS[S.metric]; $("charttitle").textContent = M.title;
+  const W = 760, H = 300, l = 70, r = 128, t = 14, b = 34; const N = nsteps(); const stepMin = D().step_min;
+  const ps = policies(); let lo = Infinity, hi = -Infinity;
+  for (const p of ps) for (const f of R().policies[p].steps) { const v = M.get(f); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  if (S.metric !== "profit") lo = 0; else lo = Math.min(0, lo);
+  const ticks = niceTicks(lo, hi); const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const X = k => l + (W - l - r) * k / (N - 1), Y = v => t + (H - t - b) * (1 - (v - y0) / (y1 - y0 || 1));
+  for (const v of ticks) {
+    el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "var(--line-2)" }, svg);
+    const tx = el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--muted)", "font-family": "var(--f-mono)" }, svg);
+    tx.textContent = S.metric === "profit" ? (v < 0 ? "−$" : "$") + fmt(Math.abs(v) / 1000) + "k" : fmt(v);
+  }
+  for (let m = 0; m <= (N - 1) * stepMin; m += 30) {
+    const k = m / stepMin; const tx = el("text", { x: X(k), y: H - b + 18, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)", "font-family": "var(--f-mono)" }, svg);
+    tx.textContent = m + " min";
+  }
+  if (S.reg !== "stationary" && S.reg !== "__live" || (S.reg === "__live")) {
+    const ks = 15; if (ks < N) {
+      el("line", { x1: X(ks), x2: X(ks), y1: t, y2: H - b, stroke: "var(--shock)", "stroke-dasharray": "4 4" }, svg);
+      const tx = el("text", { x: X(ks) + 5, y: t + 10, "font-size": 11, fill: "var(--shock)", "font-weight": 600 }, svg); tx.textContent = "shift";
+    }
+  }
+  // lines: full episode faint, played part solid
+  const ends = [];
+  for (const p of ps) {
+    const st = R().policies[p].steps; const pts = st.map((f, k) => [X(k), Y(M.get(f))]);
+    el("path", { d: "M" + pts.map(q => q.join(" ")).join(" L"), fill: "none", stroke: col(p), "stroke-width": 1.5, "stroke-opacity": .18 }, svg);
+    const upto = pts.slice(0, Math.min(S.t, st.length - 1) + 1);
+    const hl = p === S.A || p === S.B;
+    el("path", { d: "M" + upto.map(q => q.join(" ")).join(" L"), fill: "none", stroke: col(p), "stroke-width": hl ? 2.6 : 1.6, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    const last = upto[upto.length - 1]; el("circle", { cx: last[0], cy: last[1], r: hl ? 4.5 : 3.2, fill: col(p), stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    ends.push({ p, y: last[1], v: M.get(st[Math.min(S.t, st.length - 1)]) });
+  }
+  // direct end labels, de-collided
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  const yMax = H - b - 8; const over = ends.length ? ends[ends.length - 1].y - yMax : 0; if (over > 0) ends.forEach(e => e.y -= over);
+  for (const e of ends) {
+    const x = X(Math.min(S.t, N - 1)) + 8;
+    const tx = el("text", { x, y: e.y + 4, "font-size": 11, fill: "var(--ink-2)", "font-family": "var(--f-mono)" }, svg);
+    tx.textContent = M.fmt(e.v) + "  " + short(e.p);
+  }
+  el("line", { x1: X(S.t), x2: X(S.t), y1: t, y2: H - b, stroke: "var(--ink)", "stroke-opacity": .35 }, svg);
+  // hover layer
+  const hit = el("rect", { x: l, y: t, width: W - l - r, height: H - t - b, fill: "transparent" }, svg);
+  const tip = $("tip"); const guide = el("line", { y1: t, y2: H - b, stroke: "var(--muted)", "stroke-dasharray": "2 3", opacity: 0 }, svg);
+  hit.onmousemove = ev => {
+    const bb = svg.getBoundingClientRect(); const sx = (ev.clientX - bb.left) * W / bb.width;
+    const k = Math.max(0, Math.min(N - 1, Math.round((sx - l) / (W - l - r) * (N - 1))));
+    guide.setAttribute("x1", X(k)); guide.setAttribute("x2", X(k)); guide.setAttribute("opacity", 1);
+    const rows = ps.map(p => ({ p, v: M.get(frame(p, k)) })).sort((a, b) => S.metric === "profit" ? b.v - a.v : a.v - b.v);
+    tip.innerHTML = `<div class="label" style="margin-bottom:4px">${k * stepMin} min</div>` + rows.map(r =>
+      `<div class="row"><span><i class="swatch" style="background:${col(r.p)};width:10px;height:10px"></i>${D().labels[r.p]}</span><b class="num">${M.fmt(r.v)}</b></div>`).join("");
+    tip.hidden = false; const px = (X(k) / W) * bb.width; tip.style.left = (px > bb.width * .55 ? px - tip.offsetWidth - 12 : px + 12) + "px"; tip.style.top = "8px";
+  };
+  hit.onmouseleave = () => { tip.hidden = true; guide.setAttribute("opacity", 0); };
+  hit.onclick = ev => { const bb = svg.getBoundingClientRect(); const sx = (ev.clientX - bb.left) * W / bb.width;
+    S.t = Math.max(0, Math.min(N - 1, Math.round((sx - l) / (W - l - r) * (N - 1)))); render(); };
+}
+const SHORT = { final_qA: "Central", pso: "Price-guided", ma_event: "Event-triggered", q_cusum_smpc: "Strong baseline", reactive: "Reactive" };
+const short = p => SHORT[p] || p;
+function renderLegend() {
+  $("legend").innerHTML = policies().map(p => `<span><i style="background:${col(p)}"></i>${D().labels[p]}</span>`).join("");
+}
+
+/* ---------- coordinator-call strip ---------- */
+function renderCalls() {
+  const N = nsteps(); const box = $("callrows"); box.innerHTML = "";
+  for (const p of ["final_qA", "pso", "ma_event"].filter(p => R().policies[p])) {
+    const st = R().policies[p].steps; const row = document.createElement("div"); row.className = "callrow";
+    const c = callsUpTo(p, N - 1);
+    row.innerHTML = `<span class="nm"><span class="swatch" style="background:${col(p)}"></span>${short(p)}</span>
+      <div class="cells" style="grid-template-columns:repeat(${N},1fr)">${st.map((f, k) =>
+        `<i class="${f.called ? "on" : ""} ${(f.alarms || []).length ? "al" : ""} ${k === S.t ? "now" : ""} ${k > S.t ? "fut" : ""}" title="${k * D().step_min} min: ${f.called ? "coordinator planned" : "zones acted alone"}${(f.alarms || []).length ? ", alarm in zone " + f.alarms.map(z => z + 1).join(", ") : ""}"></i>`).join("")}</div>
+      <span class="num" style="text-align:right">${c ? fmt(100 * c.c / c.n) + "%" : ""}</span>`;
+    box.appendChild(row);
+  }
+}
+
+/* ---------- end-of-episode table ---------- */
+function renderTable() {
+  const ps = policies(); const fin = p => R().policies[p].steps[R().policies[p].steps.length - 1];
+  const cen = R().policies.final_qA ? fin("final_qA") : null, rea = R().policies.reactive ? fin("reactive") : null;
+  const rows = ps.map(p => { const f = fin(p); const st = R().policies[p].steps; const c = callsUpTo(p, st.length - 1);
+    const ms = st.reduce((a, s) => a + s.decision_ms, 0) / st.length;
+    return `<tr class="${p === S.A || p === S.B ? "cur" : ""}"><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="swatch" style="background:${col(p)}"></span>${D().labels[p]}</span></td>
+      <td class="num">${money(f.cum_profit)}</td><td class="num">${cen ? fmt(100 * f.cum_profit / cen.cum_profit, 1) + "%" : ""}</td>
+      <td class="num">${fmt(f.cum_abandoned)}</td><td class="num">${rea && p !== "reactive" ? delta(f.cum_abandoned, rea.cum_abandoned, true) : "—"}</td>
+      <td class="num">${c ? fmt(100 * c.c / c.n) + "%" : "—"}</td><td class="num">${fmt(ms)} ms</td></tr>`; }).join("");
+  $("results").innerHTML = `<thead><tr><th>Controller</th><th>Profit</th><th>Profit vs central</th><th>Riders lost</th><th>Lost vs reactive</th><th>Coordinator calls</th><th>Mean decision time*</th></tr></thead><tbody>${rows}</tbody>`;
+  $("tablesub").textContent = `${D().step_min * nsteps()} minutes, ${fmt(D().fleet)} cars, ${D().zones} zones`;
+}
+
+/* ---------- master render + playback ---------- */
+function render() {
+  const N = nsteps(); S.t = Math.min(S.t, N - 1);
+  $("scrub").max = N - 1; $("scrub").value = S.t;
+  $("clock").textContent = `${S.t * D().step_min} min`;
+  $("shockmark").style.left = (100 * 15 / (N - 1)) + "%"; $("shockmark").hidden = S.reg === "stationary";
+  const reg = R(); $("regname").textContent = S.reg === "__live" ? "Live run" : REG_NAMES[S.reg]; $("regtext").textContent = reg.text;
+  renderSide("A"); renderSide("B"); renderChart(); renderLegend(); renderCalls(); renderTable();
+}
+function stop() { S.playing = false; clearTimeout(S.timer); $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Play"); }
+function tick() {
+  if (!S.playing) return; if (S.t >= nsteps() - 1) { stop(); return; }
+  S.t++; render(); S.timer = setTimeout(tick, +$("speed").value);
+}
+function togglePlay() {
+  if (S.playing) return stop(); if (S.t >= nsteps() - 1) S.t = 0;
+  S.playing = true; $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Pause"); tick();
+}
+
+async function setCity(city) {
+  stop(); S.city = city; S.t = 0;
+  for (const c of ["brooklyn", "shenzhen"]) $("c-" + c).setAttribute("aria-pressed", c === city);
+  try { await loadCity(city); } catch (e) { $("regtext").textContent = e.message; return; }
+  if (!D().regimes[S.reg] && S.reg !== "__live") S.reg = Object.keys(D().regimes)[0];
+  if (S.reg === "__live" && !(S.live && S.live.city === city)) S.reg = "surge";
+  $("citysub").textContent = `${city === "brooklyn" ? "Brooklyn, New York" : "Shenzhen Downtown West"} · ${D().zones} zones · ${fmt(D().fleet)} cars · real trip data, RL4AMOD simulator`;
+  $("mapnote").textContent = D().layout.note;
+  $("footseed").textContent = `Recorded episodes: ${city === "brooklyn" ? "Brooklyn" : "Shenzhen"} seed ${D().seed} (the same episodes as in our stored results).`;
+  QMAX = {}; buildRegimes(); buildSides(); render();
+}
+
+/* ---------- live mode (only when served by demo/server.py) ---------- */
+async function initLive() {
+  try { const r = await fetch("api/ping"); if (!r.ok) return; } catch { return; }
+  $("livebar").classList.add("on");
+  $("liverun").onclick = () => {
+    const seed = +$("liveseed").value || 4242; const reg = S.reg === "__live" ? (S.live?.base || "surge") : S.reg; const city = S.city;
+    stop(); $("liverun").disabled = true;
+    const live = { city, base: reg, regime: { text: `${REG_NAMES[reg]} on a brand-new seed (${seed}), running live now. ` + (D().regimes[reg]?.text || ""),
+      affected: D().regimes[reg]?.affected || [], policies: {} } };
+    const es = new EventSource(`api/live?city=${city}&regime=${reg}&seed=${seed}`);
+    let started = false;
+    es.addEventListener("step", ev => {
+      const m = JSON.parse(ev.data); (live.regime.policies[m.policy] ||= { steps: [] }).steps.push(m.frame);
+      if (!started && D().order.every(p => live.regime.policies[p])) { started = true; S.live = live; S.reg = "__live"; buildRegimes(); buildSides(); }
+      if (started) { const N = Math.min(...D().order.map(p => live.regime.policies[p].steps.length)); S.t = N - 1; render(); }
+      $("livestatus").textContent = `Running seed ${seed} live: ` + D().order.map(p => `${short(p)} ${live.regime.policies[p]?.steps.length || 0}/50`).join(" · ");
+    });
+    es.addEventListener("done", () => { es.close(); $("liverun").disabled = false; $("livestatus").textContent = `Live run finished (seed ${seed}). Press play to replay it.`; });
+    es.onerror = () => { es.close(); $("liverun").disabled = false; $("livestatus").textContent = "Live run stopped: is demo/server.py still running?"; };
+  };
+}
+
+/* ---------- wiring ---------- */
+$("play").onclick = togglePlay;
+$("scrub").oninput = e => { stop(); S.t = +e.target.value; render(); };
+$("c-brooklyn").onclick = () => setCity("brooklyn"); $("c-shenzhen").onclick = () => setCity("shenzhen");
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.metric = b.dataset.m;
+  document.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderChart(); });
+$("theme").onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("p7theme", r.dataset.theme); } catch {} };
+try { const th = localStorage.getItem("p7theme"); if (th) document.documentElement.dataset.theme = th; } catch {}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+  else if (e.key === "ArrowRight") { stop(); S.t = Math.min(nsteps() - 1, S.t + 1); render(); }
+  else if (e.key === "ArrowLeft") { stop(); S.t = Math.max(0, S.t - 1); render(); }
+  else if (/^[1-8]$/.test(e.key)) { const k = Object.keys(D().regimes)[+e.key - 1]; if (k) setRegime(k); }
+});
+setCity("brooklyn"); initLive();
+</script>
