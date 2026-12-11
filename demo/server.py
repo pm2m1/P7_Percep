@@ -3,7 +3,7 @@
     source env.sh
     python -W ignore demo/server.py            # then open http://localhost:8007
 
-Serves demo/index.html and the recorded episodes in demo/data/, and runs brand-new episodes live on the real simulator
+Serves demo/index.html (and the previous page at /v1) and the recorded episodes in demo/data/, and runs brand-new episodes live on the real simulator
 (/api/live: all five controllers in parallel, one process each, streamed step by step as server-sent events).
 """
 import os, sys, json, argparse, multiprocessing as mp, queue, threading
@@ -40,6 +40,8 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); p = u.path
         if p in ("/", "/index.html"):
             return self._send(200, HEAD + open(os.path.join(HERE, "index.html"), "rb").read() + b"\n</body></html>", "text/html; charset=utf-8")
+        if p == "/v1":  # the previous demo page, kept as a fallback
+            return self._send(200, HEAD + open(os.path.join(HERE, "index_v1.html"), "rb").read() + b"\n</body></html>", "text/html; charset=utf-8")
         if p.startswith("/data/") and p.endswith(".json") and "/" not in p[6:]:
             f = os.path.join(HERE, "data", p[6:])
             if os.path.exists(f): return self._send(200, open(f, "rb").read(), "application/json")

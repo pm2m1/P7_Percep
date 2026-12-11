@@ -1,5 +1,31 @@
 # Numbers check — P7 Finals Deck.dc.html
 
+## Revision 6 (12 Dec) — visible text only, no numbers changed
+
+All file names and paths are removed from the projected slide text; speaker notes keep their sources.
+
+| Slide | Before | After |
+|---|---|---|
+| 9 | "Event-triggered vs central reported without a bar (trigger_plan.md)" | "Event-triggered vs central: reported without a preregistered bar" |
+| B2 | "50 fresh seeds · Holm-adjusted p < 10⁻²⁴" + "statistics/confirm_results.json, S1" | "50 fresh seeds, preregistered · Holm-adjusted p < 10⁻²⁴" |
+| B2 | "statistics/confirm_results.json, S2" | deleted |
+| B6 | "S3b, 10 seeds (statistics/s3b_results.json)" | "Re-run with the fixed solver, 10 fresh seeds" |
+
+A scan of every slide found no other file names, paths or repo references in visible text. No GitHub link added.
+
+## Revision 5 (12 Dec) — no numbers changed on existing slides
+
+Backups are renumbered: new B2 inserted, so old B2–B6 are now B3–B7.
+
+| Number / change | Slide | Source |
+|---|---|---|
+| +$819 [+$781, +$857] profit per episode vs sw10 | B2 (new) | statistics/confirm_results.json · S1 (per user; file not in this project) |
+| 23 [21, 25] fewer lost riders per episode vs sw10; 50 fresh seeds; Holm p < 10⁻²⁴ | B2 (new) | statistics/confirm_results.json · S1 (per user) |
+| −14.3% lost riders, −0.34% profit at p = 0.6, 10 seeds | B2 (new) | statistics/confirm_results.json · S2 (per user) |
+| −9.5% / +1.26% relabelled "S3b, 10 seeds" (was "abstract") | B6 (was B5) | statistics/s3b_results.json |
+| Note sources: slide 2 → auditfix.json + README.md; slide 4 → README.md; slide 12 → README.md | 2, 4, 12 | README.md not in this project; its sections not checked |
+| B6 note: "number on slide 7" → "slide 6" (slide reference fix) | B6 | — |
+
 ## Revision 4 (12 Dec)
 
 | Change | Slide | Source |
